@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucía al volante · Teórico DGT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75,400..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asfalto:#151C26;
+  --asfalto-2:#1F2937;
+  --papel:#F4F6F8;
+  --blanco:#FFFFFF;
+  --azul:#0A4FA0;          /* azul señal */
+  --azul-osc:#083A75;
+  --rojo:#D7263D;          /* rojo señal */
+  --ambar:#FFB300;         /* amarillo V-16 */
+  --verde:#178A56;
+  --tinta:#1B2430;
+  --gris:#5B6472;
+  --linea:#E3E7EC;
+  --radio:14px;
+  --sombra:0 6px 24px rgba(21,28,38,.08);
+  --display:'Saira',sans-serif;
+  --cuerpo:'Public Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--cuerpo);background:var(--papel);color:var(--tinta);line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+
+/* ---------- cabecera con banda de carretera ---------- */
+header{background:var(--asfalto);color:#fff;position:sticky;top:0;z-index:50}
+.head-inner{max-width:1060px;margin:0 auto;padding:14px 20px 12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-l{width:40px;height:40px;border-radius:50%;background:var(--azul);border:3px solid #fff;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:20px;color:#fff;flex:none}
+.logo h1{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.4px;text-transform:uppercase;line-height:1.1}
+.logo small{display:block;font-family:var(--cuerpo);font-weight:500;font-size:11px;letter-spacing:1.2px;color:#9FB4CC;text-transform:uppercase}
+.road-line{height:6px;background:var(--asfalto-2);position:relative;overflow:hidden}
+.road-line::after{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#fff 0 34px,transparent 34px 68px);background-size:68px 2px;background-repeat:repeat-x;background-position:0 center;height:2px;top:2px;opacity:.85}
+
+/* ---------- navegación ---------- */
+nav{background:var(--asfalto);border-top:1px solid rgba(255,255,255,.06)}
+.nav-inner{max-width:1060px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:none;color:#9FB4CC;font-family:var(--display);font-weight:600;font-size:13.5px;letter-spacing:.8px;text-transform:uppercase;padding:13px 18px;border-bottom:3px solid transparent;transition:color .15s}
+.tab:hover{color:#fff}
+.tab.on{color:#fff;border-bottom-color:var(--ambar)}
+.tab:focus-visible{outline:2px solid var(--ambar);outline-offset:-2px}
+
+main{max-width:1060px;margin:0 auto;padding:28px 20px 90px}
+.vista{display:none}
+.vista.on{display:block;animation:apar .25s ease}
+@keyframes apar{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2.titulo{font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,32px);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+p.sub{color:var(--gris);margin-bottom:24px;max-width:640px}
+
+/* ---------- tarjetas genéricas ---------- */
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra)}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- inicio ---------- */
+.hero{background:var(--asfalto);color:#fff;border-radius:18px;padding:30px 28px;position:relative;overflow:hidden;margin-bottom:22px}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:26px;height:3px;background-image:linear-gradient(90deg,rgba(255,255,255,.7) 0 40px,transparent 40px 80px);background-size:80px 3px;background-repeat:repeat-x}
+.hero h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,5vw,40px);text-transform:uppercase;line-height:1.05;letter-spacing:.5px}
+.hero h2 em{font-style:normal;color:var(--ambar)}
+.hero p{color:#C4D2E4;margin-top:10px;max-width:560px}
+.hero .chapa{display:inline-flex;align-items:center;gap:8px;background:rgba(255,179,0,.15);border:1px solid rgba(255,179,0,.5);color:var(--ambar);font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:6px 12px;border-radius:99px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.stat{padding:16px 18px}
+.stat b{font-family:var(--display);font-weight:800;font-size:28px;display:block;line-height:1}
+.stat span{font-size:12.5px;color:var(--gris);text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+.stat .barra{height:6px;background:var(--linea);border-radius:99px;margin-top:10px;overflow:hidden}
+.stat .barra i{display:block;height:100%;background:var(--azul);border-radius:99px;transition:width .4s}
+.accesos .card{padding:18px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:transform .12s, box-shadow .12s;border-left:4px solid var(--azul)}
+.accesos .card:hover{transform:translateY(-2px)}
+.accesos .card .ic{width:44px;height:44px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--papel)}
+.accesos .card h3{font-family:var(--display);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.4px}
+.accesos .card p{font-size:13.5px;color:var(--gris);margin-top:2px}
+
+/* ---------- teoría ---------- */
+.temas{display:grid;gap:10px}
+.tema{border-left:4px solid var(--azul)}
+.tema-cab{width:100%;background:none;border:none;text-align:left;display:flex;align-items:center;gap:14px;padding:16px 18px}
+.tema-num{font-family:var(--display);font-weight:800;font-size:13px;color:#fff;background:var(--azul);border-radius:8px;padding:5px 9px;flex:none;letter-spacing:.5px}
+.tema-cab h3{font-family:var(--display);font-weight:700;font-size:16.5px;flex:1;letter-spacing:.2px}
+.tema-cab .flecha{color:var(--gris);transition:transform .2s;flex:none}
+.tema.abierto .flecha{transform:rotate(90deg)}
+.tema-cuerpo{display:none;padding:0 20px 20px;border-top:1px dashed var(--linea)}
+.tema.abierto .tema-cuerpo{display:block}
+.tema-cuerpo h4{font-family:var(--display);font-weight:700;font-size:14.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--azul);margin:18px 0 6px}
+.tema-cuerpo p{font-size:14.5px;margin-bottom:8px}
+.tema-cuerpo ul{padding-left:20px;margin:6px 0 10px}
+.tema-cuerpo li{font-size:14.5px;margin-bottom:5px}
+.dato{background:#FFF7E0;border:1px solid #F2DFA0;border-left:4px solid var(--ambar);border-radius:10px;padding:12px 14px;font-size:13.5px;margin:12px 0}
+.dato b{color:#8A6400}
+.examen-tip{background:#EAF1FB;border:1px solid #C9DAF2;border-left:4px solid var(--azul);border-radius:10px;padding:12px 14px;font-size:13.5px;margin:12px 0}
+table.tabla{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+table.tabla th{background:var(--asfalto);color:#fff;font-family:var(--display);font-weight:600;letter-spacing:.5px;font-size:12px;text-transform:uppercase;padding:8px 10px;text-align:left}
+table.tabla td{border:1px solid var(--linea);padding:7px 10px;background:#fff}
+
+/* ---------- señales ---------- */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filtro{border:1.5px solid var(--linea);background:#fff;border-radius:99px;padding:7px 15px;font-weight:600;font-size:13px;color:var(--gris)}
+.filtro.on{background:var(--asfalto);border-color:var(--asfalto);color:#fff}
+.senales-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.senal{padding:16px;text-align:center}
+.senal svg{width:96px;height:96px;margin-bottom:8px}
+.senal .cod{font-family:var(--display);font-weight:800;font-size:12px;color:var(--azul);letter-spacing:1px}
+.senal h4{font-family:var(--display);font-weight:700;font-size:14.5px;margin:2px 0 4px;line-height:1.2}
+.senal p{font-size:12.5px;color:var(--gris);line-height:1.4}
+.bloque-info{padding:20px;margin-top:22px}
+.bloque-info h3{font-family:var(--display);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.bloque-info p, .bloque-info li{font-size:14px}
+.bloque-info ul{padding-left:20px;margin-top:6px}
+.bloque-info li{margin-bottom:5px}
+
+/* ---------- tests ---------- */
+.test-inicio{padding:26px;text-align:center}
+.test-inicio h3{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase}
+.btnp{background:var(--azul);color:#fff;border:none;border-radius:12px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.8px;text-transform:uppercase;padding:14px 28px;transition:background .15s}
+.btnp:hover{background:var(--azul-osc)}
+.btns{background:#fff;color:var(--tinta);border:1.5px solid var(--linea);border-radius:12px;font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase;padding:12px 22px}
+.test-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.crono{font-family:var(--display);font-weight:800;font-size:22px;background:var(--asfalto);color:#fff;border-radius:10px;padding:6px 16px;letter-spacing:1px}
+.crono.rojo{background:var(--rojo);animation:parp 1s infinite}
+@keyframes parp{50%{opacity:.6}}
+.prog-test{flex:1;min-width:160px;height:8px;background:var(--linea);border-radius:99px;overflow:hidden}
+.prog-test i{display:block;height:100%;background:var(--ambar);transition:width .3s}
+.pregunta-card{padding:24px}
+.pregunta-card .num-p{font-family:var(--display);font-weight:700;font-size:12px;color:var(--gris);letter-spacing:1.4px;text-transform:uppercase}
+.pregunta-card h3{font-size:18px;font-weight:600;margin:8px 0 18px;line-height:1.4}
+.opcion{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--papel);border:2px solid var(--linea);border-radius:12px;padding:13px 15px;font-size:15px;margin-bottom:10px;transition:border-color .12s}
+.opcion:hover{border-color:var(--azul)}
+.opcion.sel{border-color:var(--azul);background:#EAF1FB}
+.opcion.ok{border-color:var(--verde);background:#E8F6EF}
+.opcion.mal{border-color:var(--rojo);background:#FCEBEE}
+.opcion .letra{font-family:var(--display);font-weight:800;flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--linea);display:grid;place-items:center;font-size:13px}
+.test-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.mapa-preg{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.mp{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--linea);background:#fff;font-weight:700;font-size:12px}
+.mp.resp{background:var(--asfalto);color:#fff;border-color:var(--asfalto)}
+.mp.act{outline:2px solid var(--ambar);outline-offset:1px}
+.resultado{padding:30px;text-align:center}
+.resultado .sello{font-family:var(--display);font-weight:900;font-size:34px;text-transform:uppercase;letter-spacing:2px;display:inline-block;border:4px solid;border-radius:12px;padding:8px 26px;transform:rotate(-3deg);margin-bottom:14px}
+.sello.apto{color:var(--verde);border-color:var(--verde)}
+.sello.noapto{color:var(--rojo);border-color:var(--rojo)}
+.revision{margin-top:20px;text-align:left}
+.rev-item{padding:16px;margin-bottom:12px}
+.rev-item .q{font-weight:600;margin-bottom:8px}
+.rev-item .r{font-size:13.5px;margin-bottom:4px}
+.rev-item .exp{font-size:13px;color:var(--gris);border-top:1px dashed var(--linea);padding-top:8px;margin-top:8px}
+
+/* ---------- plan ---------- */
+.semana{margin-bottom:18px}
+.semana-cab{background:var(--asfalto);color:#fff;border-radius:12px 12px 0 0;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.semana-cab h3{font-family:var(--display);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.6px}
+.semana-cab .meta{font-size:12px;color:#9FB4CC;font-weight:600}
+.semana-cuerpo{border:1px solid var(--linea);border-top:none;border-radius:0 0 12px 12px;background:#fff}
+.dia{display:flex;gap:12px;align-items:flex-start;padding:13px 18px;border-bottom:1px solid var(--linea)}
+.dia:last-child{border-bottom:none}
+.dia input{width:20px;height:20px;accent-color:var(--verde);margin-top:2px;flex:none;cursor:pointer}
+.dia .txt b{font-family:var(--display);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--azul);display:block}
+.dia .txt span{font-size:14px}
+.dia.hecho .txt span{text-decoration:line-through;color:var(--gris)}
+
+/* ---------- novedades ---------- */
+.nov{padding:22px;margin-bottom:16px;border-left:4px solid var(--ambar)}
+.nov .etiq{display:inline-block;background:#FFF3D0;color:#8A6400;font-weight:700;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;border-radius:99px;padding:4px 12px;margin-bottom:10px}
+.nov h3{font-family:var(--display);font-weight:800;font-size:19px;margin-bottom:8px}
+.nov p,.nov li{font-size:14.5px}
+.nov ul{padding-left:20px;margin-top:8px}
+.nov li{margin-bottom:5px}
+.faq{border-top:1px dashed var(--linea);margin-top:14px;padding-top:12px}
+.faq b{display:block;font-size:14px;margin-bottom:2px}
+.faq p{color:var(--gris);font-size:13.5px;margin-bottom:10px}
+
+footer{text-align:center;color:var(--gris);font-size:12.5px;padding:30px 20px 40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){
+  main{padding:20px 14px 80px}
+  .hero{padding:24px 20px}
+  .senales-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .senal svg{width:78px;height:78px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="logo">
+      <div class="logo-l">L</div>
+      <h1>Lucía al volante<small>Teórico · Permiso B · DGT 2026</small></h1>
+    </div>
+  </div>
+  <nav aria-label="Secciones">
+    <div class="nav-inner">
+      <button class="tab on" data-v="inicio">Inicio</button>
+      <button class="tab" data-v="teoria">Teoría</button>
+      <button class="tab" data-v="senales">Señales</button>
+      <button class="tab" data-v="novedades">Novedades 2026</button>
+      <button class="tab" data-v="tests">Tests</button>
+      <button class="tab" data-v="plan">Plan 4 semanas</button>
+    </div>
+  </nav>
+  <div class="road-line"></div>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section class="vista on" id="v-inicio">
+    <div class="hero">
+      <span class="chapa">⚑ Objetivo: aprobar a la primera</span>
+      <h2>Hola, <em>Lucía</em>.<br>Tu teórico empieza aquí.</h2>
+      <p>Todo lo que necesitas en un solo sitio: el manual completo de teoría, las señales una a una, las novedades de 2026 (como la baliza V-16) y tests con el mismo formato que el examen oficial de la DGT: 30 preguntas, 30 minutos y un máximo de 3 fallos.</p>
+    </div>
+    <div class="stats">
+      <div class="card stat"><b id="st-tests">0</b><span>Tests completados</span></div>
+      <div class="card stat"><b id="st-aptos">0</b><span>Aptos conseguidos</span></div>
+      <div class="card stat"><b id="st-media">—</b><span>Media de fallos</span></div>
+      <div class="card stat"><b id="st-plan">0%</b><span>Plan de estudio</span>
+        <div class="barra"><i id="st-plan-bar" style="width:0%"></i></div>
+      </div>
+    </div>
+    <div class="grid g2 accesos">
+      <div class="card" onclick="irA('teoria')"><div class="ic">📖</div><div><h3>Manual de teoría</h3><p>16 temas con todo el contenido del examen: normas, velocidad, prioridad, adelantamientos, alcohol, documentación…</p></div></div>
+      <div class="card" onclick="irA('senales')"><div class="ic">🛑</div><div><h3>Señales de tráfico</h3><p>Aprende las señales por categorías: peligro, prioridad, prohibición, obligación e indicación.</p></div></div>
+      <div class="card" onclick="irA('novedades')"><div class="ic">🚨</div><div><h3>Novedades 2026</h3><p>Baliza V-16 conectada obligatoria, pasillo de emergencia, VMP y el nuevo enfoque del examen.</p></div></div>
+      <div class="card" onclick="irA('tests')"><div class="ic">📝</div><div><h3>Test tipo examen</h3><p>Simulacros con formato oficial DGT: 30 preguntas aleatorias, cronómetro de 30 minutos y corrección explicada.</p></div></div>
+    </div>
+  </section>
+
+  <!-- TEORÍA -->
+  <section class="vista" id="v-teoria">
+    <h2 class="titulo">Manual de teoría</h2>
+    <p class="sub">El temario completo del permiso B organizado como el manual de la DGT. Abre cada tema, subráyalo mentalmente y fíjate en los recuadros amarillos: son los datos que más caen en el examen.</p>
+    <div class="temas" id="lista-temas"></div>
+  </section>
+
+  <!-- SEÑALES -->
+  <section class="vista" id="v-senales">
+    <h2 class="titulo">Señales de tráfico</h2>
+    <p class="sub">Filtra por categoría y repasa cada señal con su significado. Recuerda el orden de prioridad: agentes → balizamiento → semáforos → señales verticales → marcas viales.</p>
+    <div class="filtros" id="filtros-senales"></div>
+    <div class="senales-grid" id="grid-senales"></div>
+    <div class="card bloque-info">
+      <h3>🚦 Semáforos</h3>
+      <ul>
+        <li><b>Rojo fijo:</b> prohibido pasar. Detente antes de la línea de detención.</li>
+        <li><b>Amarillo fijo:</b> detente como si fuera rojo, salvo que no puedas hacerlo con seguridad.</li>
+        <li><b>Amarillo intermitente:</b> precaución; el semáforo no regula, respeta las normas de prioridad y las señales.</li>
+        <li><b>Verde:</b> permitido pasar, salvo que vayas a quedar detenido bloqueando la intersección.</li>
+        <li><b>Flecha verde sobre fondo negro:</b> puedes avanzar solo en la dirección de la flecha.</li>
+        <li><b>Semáforo de carril (aspa roja / flecha verde):</b> prohíbe o permite circular por ese carril concreto.</li>
+        <li><b>Semáforos para peatones y ciclos:</b> solo obligan a peatones y ciclistas respectivamente.</li>
+      </ul>
+    </div>
+    <div class="card bloque-info">
+      <h3>🧍 Señales de los agentes</h3>
+      <p>Son las de mayor prioridad y anulan cualquier otra señal, incluso los semáforos.</p>
+      <ul>
+        <li><b>Brazo levantado verticalmente:</b> obliga a detenerse a todos los que se acerquen de frente al agente.</li>
+        <li><b>Brazo o brazos extendidos horizontalmente:</b> deben detenerse los que vengan desde direcciones que corten la indicada por los brazos. La señal sigue vigente aunque el agente baje los brazos, mientras no cambie de posición.</li>
+        <li><b>Balanceo de una luz roja o amarilla:</b> prohíbe el paso a quienes se dirija la luz.</li>
+        <li><b>Brazo moviéndose de arriba abajo:</b> obligación de reducir la velocidad.</li>
+        <li><b>Silbato:</b> los toques cortos y frecuentes ordenan detenerse; un toque largo, reanudar la marcha.</li>
+      </ul>
+    </div>
+    <div class="card bloque-info">
+      <h3>➖ Marcas viales</h3>
+      <ul>
+        <li><b>Línea continua:</b> no puede pisarse ni rebasarse (salvo excepciones como acceder a un inmueble).</li>
+        <li><b>Línea discontinua:</b> puede rebasarse si la maniobra es segura (adelantar, cambiar de carril…).</li>
+        <li><b>Doble línea (continua + discontinua):</b> manda la que tengas más cerca en tu sentido.</li>
+        <li><b>Línea de detención:</b> lugar donde debes parar ante un stop o semáforo.</li>
+        <li><b>Triángulo de ceda el paso pintado:</b> refuerza la obligación de ceder.</li>
+        <li><b>Cebreado:</b> zona excluida al tráfico; no debe pisarse.</li>
+        <li><b>Marca amarilla en zigzag:</b> prohibido estacionar (parada permitida para tomar o dejar pasajeros).</li>
+        <li><b>Línea amarilla continua en el bordillo:</b> prohibido parar y estacionar. Discontinua: prohibición con excepciones (según señal).</li>
+        <li><b>Cuadrícula amarilla en intersección:</b> no entres si puedes quedar detenido dentro bloqueando el cruce.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NOVEDADES -->
+  <section class="vista" id="v-novedades">
+    <h2 class="titulo">Novedades 2026</h2>
+    <p class="sub">Lo más nuevo de la normativa: cae seguro en el examen porque la DGT da mucha importancia a estos cambios. Domínalo y tendrás puntos fáciles.</p>
+    <div id="lista-novedades"></div>
+  </section>
+
+  <!-- TESTS -->
+  <section class="vista" id="v-tests">
+    <h2 class="titulo">Tests tipo examen</h2>
+    <p class="sub">Mismo formato que el examen oficial de la DGT para el permiso B: 30 preguntas tipo test con 3 opciones, 30 minutos de tiempo y un máximo de 3 errores para ser APTO.</p>
+    <div id="zona-test"></div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="vista" id="v-plan">
+    <h2 class="titulo">Plan de estudio · 4 semanas</h2>
+    <p class="sub">Un plan realista de unos 45–60 minutos al día, 6 días por semana (el séptimo se descansa, que también es estudiar). Marca cada día completado: tu progreso se guarda.</p>
+    <div id="lista-plan"></div>
+  </section>
+</main>
+
+<footer>
+  Hecho con cariño para Lucía · Contenido orientativo basado en la normativa DGT vigente en 2026.<br>
+  La app no sustituye al material oficial de la autoescuela, pero te deja el teórico casi hecho. 💛
+</footer>
+<script>
+/* ============================================================
+   TEORÍA · 16 temas estilo manual DGT
+============================================================ */
+const TEMAS = [
+{t:"Conceptos básicos y definiciones", h:`
+<h4>Vías y sus partes</h4>
+<p>La <b>calzada</b> es la parte de la vía destinada a la circulación de vehículos; se compone de <b>carriles</b>. El <b>arcén</b> es la franja longitudinal pegada a la calzada, no destinada a la circulación normal de automóviles. La <b>plataforma</b> es calzada más arcenes.</p>
+<ul>
+<li><b>Autopista:</b> vía especialmente proyectada para automóviles, con calzadas separadas para cada sentido, sin cruces a nivel ni accesos a propiedades colindantes.</li>
+<li><b>Autovía:</b> similar a la autopista pero puede tener accesos a propiedades colindantes; calzadas separadas y sin cruces a nivel.</li>
+<li><b>Vía para automóviles:</b> reservada a automóviles, con una sola calzada y limitación total de accesos.</li>
+<li><b>Carretera convencional:</b> la que no reúne las características de las anteriores. Es donde ocurren más accidentes mortales.</li>
+<li><b>Travesía:</b> tramo de carretera que discurre por poblado.</li>
+</ul>
+<h4>Usuarios y vehículos</h4>
+<ul>
+<li><b>Peatón:</b> persona que transita a pie. También quien empuja una bicicleta o ciclomotor, o circula en silla de ruedas.</li>
+<li><b>Ciclomotor:</b> vehículo de dos o tres ruedas con motor de hasta 50 cc y velocidad máxima por construcción de 45 km/h. <b>No es un automóvil</b> ni un vehículo de motor a efectos legales.</li>
+<li><b>Motocicleta, turismo, camión, autobús:</b> sí son automóviles.</li>
+<li><b>VMP (vehículo de movilidad personal):</b> vehículo de una o más ruedas, de una plaza, propulsado exclusivamente por motor eléctrico, con velocidad por diseño entre 6 y 25 km/h (patinetes eléctricos).</li>
+<li><b>MMA:</b> masa máxima autorizada. <b>Tara:</b> masa del vehículo en vacío con equipo y dotación.</li>
+</ul>
+<div class="dato"><b>Clave de examen:</b> el arcén es para peatones, animales y vehículos que no pueden alcanzar 40 km/h en llano (bicicletas, ciclomotores, vehículos de tracción animal…). Los conductores de bicicleta pueden usar la parte imprescindible de la calzada si el arcén no es transitable.</div>
+<h4>El permiso B</h4>
+<p>Permite conducir desde los <b>18 años</b>: turismos y vehículos de hasta <b>3.500 kg de MMA</b> y hasta <b>9 plazas</b> incluido el conductor; con remolque ligero (≤750 kg). También triciclos de motor y, con <b>3 años de antigüedad</b> del permiso, motocicletas de hasta 125 cc y 11 kW (equivalente al A1) solo en territorio nacional.</p>
+`},
+{t:"El conductor: atención, fatiga, alcohol y drogas", h:`
+<h4>La atención al volante</h4>
+<p>La <b>distracción</b> está detrás de uno de cada tres accidentes mortales. Usar el móvil sujetándolo con la mano mientras se conduce supone la pérdida de <b>6 puntos</b> y multa de 200 €. Solo se permite en modo manos libres sin usar cascos ni auriculares.</p>
+<ul>
+<li>Está prohibido conducir usando cascos o auriculares conectados a aparatos de sonido (3 puntos).</li>
+<li>Programar el navegador debe hacerse con el vehículo detenido fuera de la circulación.</li>
+</ul>
+<h4>Fatiga y sueño</h4>
+<p>La fatiga aumenta el tiempo de reacción y reduce la concentración. Sus síntomas: parpadeo constante, picor de ojos, movimientos torpes, tensión muscular. Solución: <b>detenerse y descansar</b> (parar cada 2 horas o 200 km en viajes largos, ventilar el habitáculo, dormir una siesta corta si hay somnolencia). El sueño es causa directa de accidentes gravísimos: nunca se combate con música alta o abriendo la ventanilla; eso solo retrasa lo inevitable.</p>
+<h4>Alcohol</h4>
+<p>El alcohol afecta a la percepción, aumenta el tiempo de reacción, produce falsa sensación de seguridad y estrecha el campo visual (visión en túnel).</p>
+<table class="tabla">
+<tr><th>Conductor</th><th>Aire espirado</th><th>Sangre</th></tr>
+<tr><td>General</td><td>0,25 mg/l</td><td>0,5 g/l</td></tr>
+<tr><td>Novel (menos de 2 años) y profesionales</td><td>0,15 mg/l</td><td>0,3 g/l</td></tr>
+<tr><td>Menores de edad (cualquier vehículo)</td><td colspan="2">Tasa 0,0</td></tr>
+</table>
+<ul>
+<li>Superar el doble de la tasa (0,60 mg/l aire) o conducir bajo influencia de drogas es <b>delito penal</b>: prisión de 3 a 6 meses, multa o trabajos comunitarios, y privación del permiso de 1 a 4 años.</li>
+<li>Negarse a someterse a las pruebas también es <b>delito</b>.</li>
+<li>Sanción administrativa por alcohol: hasta 1.000 € y <b>4 o 6 puntos</b>.</li>
+<li>El alcohol solo se elimina con el <b>tiempo</b>: ni café, ni duchas frías, ni chicles.</li>
+</ul>
+<h4>Drogas y medicamentos</h4>
+<p>Está prohibido conducir con <b>presencia de drogas en el organismo</b> (se detecta con prueba de saliva). Sanción: 1.000 € y 6 puntos, además de posible delito si hay influencia en la conducción. Muchos medicamentos (ansiolíticos, antihistamínicos, analgésicos fuertes) producen somnolencia: consulta siempre el prospecto y el pictograma del envase.</p>
+<div class="dato"><b>Clave de examen:</b> el único remedio eficaz contra el sueño y la fatiga es descansar; el único remedio contra el alcohol es el paso del tiempo.</div>
+`},
+{t:"Velocidad", h:`
+<h4>Límites genéricos para turismos y motocicletas</h4>
+<table class="tabla">
+<tr><th>Vía</th><th>Máxima</th><th>Mínima</th></tr>
+<tr><td>Autopistas y autovías</td><td>120 km/h</td><td>60 km/h</td></tr>
+<tr><td>Carreteras convencionales</td><td>90 km/h</td><td>45 km/h</td></tr>
+<tr><td>Vías urbanas: calzada única y acera única (plataforma única)</td><td>20 km/h</td><td rowspan="3">La mitad de la máxima</td></tr>
+<tr><td>Vías urbanas de un solo carril por sentido</td><td>30 km/h</td></tr>
+<tr><td>Vías urbanas de dos o más carriles por sentido</td><td>50 km/h</td></tr>
+<tr><td>Travesías</td><td>50 km/h</td><td>25 km/h</td></tr>
+</table>
+<ul>
+<li>Furgonetas y camiones: 90 km/h en autopista/autovía, 80 en convencional. Autobuses: 100 y 90.</li>
+<li>Con <b>remolque de hasta 750 kg</b>, el turismo puede circular a 90 km/h en autopista/autovía; con remolque de más de 750 kg, a 80 km/h.</li>
+<li>Se puede superar el límite genérico en <b>20 km/h</b> solo para adelantar en carreteras convencionales… <b>NO</b>: esta regla se <b>suprimió en 2021</b>. Ya no se puede superar nunca el límite para adelantar.</li>
+</ul>
+<h4>Velocidad adecuada</h4>
+<p>Además de los límites, hay que adaptar la velocidad a las circunstancias: lluvia, niebla, curvas, obras, proximidad de peatones o ciclistas. Circular tan despacio que se entorpezca la marcha también está prohibido sin causa justificada.</p>
+<ul>
+<li>Delante de ciclistas, hay que reducir y adelantar dejando <b>1,5 m mínimo</b> de separación lateral, pudiendo pisar línea continua si es necesario y seguro. En convencionales, se recomienda además reducir la velocidad 20 km/h respecto a la máxima.</li>
+<li>Es <b>delito</b> superar la velocidad permitida en más de 60 km/h en vía urbana o en más de 80 km/h en interurbana.</li>
+</ul>
+<h4>Distancia de detención</h4>
+<p><b>Distancia de reacción</b> (lo recorrido mientras piensas) + <b>distancia de frenado</b> (lo recorrido frenando) = <b>distancia de detención</b>. La distancia de frenado crece con el cuadrado de la velocidad: al doblar la velocidad, la distancia de frenado se multiplica aproximadamente por cuatro. Aumentan la distancia: velocidad, cansancio, alcohol, calzada mojada o con gravilla, neumáticos desgastados, mayor carga.</p>
+<div class="dato"><b>Clave de examen:</b> los radares fijos suelen tener margen, pero para el examen: los límites son los de la tabla y NO se pueden superar ni para adelantar. Detenerse a 120 km/h sobre mojado puede requerir más de 100 metros.</div>
+`},
+{t:"Distancia de seguridad y posición en la vía", h:`
+<h4>Distancia de seguridad</h4>
+<p>Debes mantener con el vehículo precedente una separación que permita detenerte sin colisionar en caso de frenazo brusco, teniendo en cuenta velocidad, adherencia y frenado. Como referencia práctica: la <b>regla de los 2 segundos</b> (elige un punto fijo y cuenta desde que lo pasa el de delante; en mojado, duplica).</p>
+<ul>
+<li>Fuera de poblado, los vehículos que no pretendan adelantar deben dejar además espacio suficiente para que quien les adelante pueda intercalarse (50 m para camiones y conjuntos de más de 10 m).</li>
+<li>La separación con ciclistas al adelantar: mínimo <b>1,5 metros</b>.</li>
+</ul>
+<h4>Posición en la calzada</h4>
+<ul>
+<li>Regla general: circular por el <b>carril derecho</b>, pudiendo usar los demás para adelantar o cuando la circulación densa lo exija.</li>
+<li>En calzadas con tres o más carriles por sentido, los camiones y conjuntos de vehículos solo pueden usar los dos carriles más a la derecha.</li>
+<li>En vías urbanas con varios carriles del mismo sentido, puedes elegir el que mejor convenga a tu destino.</li>
+<li>Los cambios de carril exigen: observar (espejos y ángulo muerto), señalizar y ejecutar la maniobra sin poner en peligro a nadie.</li>
+</ul>
+<h4>Carriles especiales</h4>
+<ul>
+<li><b>Carril VAO:</b> reservado a vehículos con alta ocupación (el número de ocupantes mínimo lo indica la señal) y, en general, a motocicletas, vehículos ECO/0 emisiones según señalización.</li>
+<li><b>Carril bus:</b> reservado a autobuses (y taxis si lo indica). No debe usarse ni para girar salvo que la señalización lo permita.</li>
+<li><b>Carril adicional circunstancial y carriles reversibles:</b> señalizados con conos o semáforos de carril; en el reversible es obligatorio llevar encendida la <b>luz de cruce</b>.</li>
+<li><b>Carril de aceleración:</b> sirve para incorporarse alcanzando la velocidad adecuada. <b>Carril de deceleración:</b> para salir de la vía reduciendo en él, no antes en la calzada principal.</li>
+</ul>
+<div class="dato"><b>Clave de examen:</b> en un carril reversible se circula siempre con la luz de cruce encendida, también de día.</div>
+`},
+{t:"Adelantamiento", h:`
+<h4>Normas generales</h4>
+<p>Se adelanta, por regla general, <b>por la izquierda</b>. Excepción: puede adelantarse por la derecha al vehículo cuyo conductor ha señalizado claramente su propósito de girar a la izquierda o parar en ese lado, y en vías urbanas a los tranvías que circulen por la zona central si no hay espacio por la izquierda.</p>
+<h4>Fases del adelantamiento</h4>
+<ul>
+<li><b>Antes:</b> comprueba que dispones de espacio y visibilidad, que nadie te está adelantando a ti (mira espejos y ángulo muerto) y que puedes volver a tu carril sin peligro. Señaliza con antelación.</li>
+<li><b>Durante:</b> hazlo con rapidez pero sin superar los límites de velocidad, dejando separación lateral suficiente (1,5 m mínimo a bicicletas, ciclomotores y peatones en calzada).</li>
+<li><b>Después:</b> vuelve a tu carril progresivamente, señalizándolo, sin cortar la trayectoria del adelantado.</li>
+</ul>
+<h4>El adelantado</h4>
+<p>Quien va a ser adelantado debe <b>ceñirse a la derecha</b> y no aumentar la velocidad. Si conduces un vehículo pesado o largo en vía estrecha, debes facilitar el adelantamiento e incluso apartarte en cuanto sea posible.</p>
+<h4>Prohibiciones</h4>
+<ul>
+<li>En <b>curvas y cambios de rasante</b> de visibilidad reducida y, en general, en cualquier lugar sin visibilidad, salvo que la calzada tenga dos o más carriles en tu sentido o el vehículo a adelantar sea de dos ruedas y no ocupe el centro.</li>
+<li>En <b>pasos de peatones</b> (salvo a velocidad que permita detenerse a tiempo), en <b>intersecciones</b> (salvo prioridad clara o vehículo de dos ruedas) y en <b>pasos a nivel</b>.</li>
+<li>En <b>túneles y pasos inferiores</b> con un solo carril por sentido.</li>
+<li>Cuando la señal R-305 o la línea continua lo prohíban.</li>
+<li>Adelantar poniendo en peligro a ciclistas o sin la separación mínima: <b>6 puntos</b> si hay peligro (4 en otros casos graves).</li>
+</ul>
+<div class="dato"><b>Clave de examen:</b> si el vehículo que te precede indica con el intermitente izquierdo que va a girar a la izquierda, puedes adelantarlo por la derecha si hay espacio.</div>
+`},
+{t:"Prioridad de paso e intersecciones", h:`
+<h4>Regla general</h4>
+<p>En intersecciones sin señalizar, la prioridad la tiene el vehículo que se aproxima <b>por la derecha</b>. Excepciones a la norma de la derecha:</p>
+<ul>
+<li>Los vehículos que circulan por <b>vía pavimentada</b> tienen prioridad sobre los que vienen de vía sin pavimentar.</li>
+<li>Los que circulan por una <b>autopista o autovía</b> frente a los que se incorporan.</li>
+<li>En las <b>glorietas</b>, la prioridad es de quien ya circula <b>dentro</b> de la glorieta.</li>
+<li>Los vehículos que circulan por <b>raíles</b> (tranvías) tienen prioridad, salvo señal en contra.</li>
+</ul>
+<h4>Tramos estrechos y pendientes</h4>
+<ul>
+<li>En estrechamientos sin señalizar, tiene prioridad quien <b>entró primero</b>; en caso de duda, el vehículo que tenga que dar marcha atrás más difícil (conjunto de vehículos > camión/autobús > turismo…).</li>
+<li>En <b>pendientes pronunciadas</b>, tiene prioridad el vehículo que <b>sube</b>, salvo que el que baja esté más cerca de un apartadero.</li>
+</ul>
+<h4>Prioridad respecto a peatones y ciclistas</h4>
+<p>Debes ceder el paso a los peatones: en pasos señalizados, cuando giren para entrar en otra vía y haya peatones cruzándola aunque no exista paso, y cuando crucen por el arcén al ir a incorporarte. Los ciclistas tienen prioridad cuando circulan por carril bici o arcén y cuando el vehículo gire para entrar en otra vía cortando su trayectoria, y también cuando circulen <b>en grupo</b>: iniciada la maniobra por el primero, todo el grupo tiene prioridad.</p>
+<h4>Vehículos prioritarios</h4>
+<p>Policía, extinción de incendios, protección civil y ambulancias, <b>en servicio urgente</b> (señales luminosas y acústicas activadas), tienen prioridad sobre los demás. Debes facilitarles el paso apartándote, incluso rebasando un semáforo en rojo con precaución si te lo indican. Desde 2026 se refuerza el <b>pasillo de emergencia</b> en retenciones (ver Novedades).</p>
+<div class="dato"><b>Clave de examen:</b> en glorieta, quien está dentro manda; cuesta arriba manda quien sube; en cruce sin señales, manda la derecha.</div>
+`},
+{t:"Giros, cambios de sentido y marcha atrás", h:`
+<h4>Cambios de dirección (giros)</h4>
+<ul>
+<li><b>Para girar a la derecha:</b> sitúate con antelación pegado al borde derecho.</li>
+<li><b>Para girar a la izquierda</b> en vía de doble sentido: sitúate junto a la marca longitudinal central (eje de la calzada), sin invadir el sentido contrario. En vía de sentido único, junto al borde izquierdo.</li>
+<li>Si no puedes ocupar la posición correcta con antelación (vía estrecha, etc.), es preferible <b>renunciar al giro</b> y buscar otro punto.</li>
+<li>Siempre: observar, señalizar con suficiente antelación y ejecutar con seguridad. El intermitente no da prioridad, solo informa.</li>
+</ul>
+<h4>Cambio de sentido</h4>
+<ul>
+<li>Debes elegir un lugar con <b>visibilidad suficiente</b>, señalizar y cerciorarte de no poner en peligro ni obstaculizar a nadie. Si tienes que permanecer parado esperando, hazlo fuera de la calzada si es posible.</li>
+<li><b>Prohibido</b> cambiar de sentido: en pasos a nivel, túneles, pasos inferiores, curvas y cambios de rasante sin visibilidad, en autopistas y autovías (salvo puntos habilitados) y donde lo prohíba la señal R-304 (media vuelta prohibida).</li>
+</ul>
+<h4>Marcha atrás</h4>
+<ul>
+<li>Solo se permite como <b>maniobra complementaria</b> de otra (estacionar, salir de un aparcamiento…) y recorriendo la <b>distancia mínima imprescindible</b>, nunca más de <b>15 metros</b> ni invadiendo un cruce.</li>
+<li><b>Prohibida</b> la marcha atrás en autopistas y autovías: si te pasas una salida, continúa hasta la siguiente. Hacerlo es infracción muy grave.</li>
+<li>Antes de iniciarla: comprueba por espejos y girando la cabeza que puedes hacerlo sin peligro; hazla lentamente y advirtiéndola (luz de marcha atrás).</li>
+</ul>
+<div class="dato"><b>Clave de examen:</b> marcha atrás máximo 15 metros y solo como complemento de otra maniobra; jamás en autopista, ni siquiera por el arcén.</div>
+`},
+{t:"Parada y estacionamiento", h:`
+<h4>Definiciones</h4>
+<p><b>Parada:</b> inmovilización voluntaria durante <b>menos de 2 minutos</b>, sin que el conductor abandone el vehículo. <b>Estacionamiento:</b> inmovilización que no es parada ni detención (esta última es la impuesta por las circunstancias, como un atasco).</p>
+<h4>Dónde y cómo</h4>
+<ul>
+<li>En poblado: en el lado derecho según el sentido de la marcha (en calles de sentido único, también en el izquierdo si está permitido), paralelo al bordillo salvo señalización de batería o semibatería.</li>
+<li>Fuera de poblado: <b>fuera de la calzada</b>, en el arcén derecho si existe.</li>
+<li>Al estacionar en pendiente: deja el vehículo con el freno de mano puesto, una velocidad engranada (primera cuesta arriba, marcha atrás cuesta abajo) y las ruedas delanteras orientadas hacia el bordillo (bajada) o hacia la calzada apoyando en el bordillo (subida). En pendiente sensible, coloca calzos si es necesario.</li>
+</ul>
+<h4>Prohibido parar y estacionar</h4>
+<ul>
+<li>En pasos de peatones y de ciclistas, pasos a nivel, carriles bus, bici y VAO.</li>
+<li>En curvas y cambios de rasante de visibilidad reducida, en túneles y pasos inferiores.</li>
+<li>En intersecciones y sus proximidades si se dificulta el giro o se genera peligro.</li>
+<li>Donde se impida ver las señales a otros usuarios.</li>
+<li>En medio de la calzada y en cualquier lugar donde se obstaculice gravemente la circulación.</li>
+</ul>
+<h4>Prohibido estacionar (la parada sí se permite)</h4>
+<ul>
+<li>En zonas de carga y descarga (durante su horario), zonas de estacionamiento limitado sin distintivo, delante de vados señalizados.</li>
+<li>En doble fila y donde la marca amarilla en zigzag lo indique.</li>
+<li>Estacionar en zona reservada a personas con movilidad reducida sin tarjeta: infracción <b>grave</b>, 200 €.</li>
+</ul>
+<div class="dato"><b>Clave de examen:</b> parada = máx. 2 minutos sin abandonar el vehículo. En autopista solo se puede parar en las zonas habilitadas (áreas de servicio o descanso), nunca en el arcén salvo emergencia.</div>
+`},
+{t:"Alumbrado", h:`
+<h4>Cuándo encender las luces</h4>
+<ul>
+<li><b>Luz de posición:</b> siempre que el vehículo esté inmovilizado de noche en la calzada o arcén de una vía insuficientemente iluminada.</li>
+<li><b>Luz de cruce (corta):</b> de noche (entre el ocaso y la salida del sol), en túneles y pasos inferiores, en carriles reversibles y en sentido contrario al habitual, y siempre que haya condiciones que disminuyan la visibilidad (lluvia intensa, niebla, humo…). Las motocicletas la llevan encendida también de día.</li>
+<li><b>Luz de carretera (larga):</b> solo fuera de poblado, en vías insuficientemente iluminadas y a más de 40 km/h. Debe apagarse (cambiar a cruce) para evitar deslumbrar a quien viene de frente o al que precedes por el retrovisor.</li>
+<li><b>Antiniebla delantera:</b> optativa con niebla, lluvia intensa o nieve; también en tramos estrechos y sinuosos señalizados. <b>Antiniebla trasera:</b> solo con niebla espesa, lluvia muy intensa o nevada intensa; deslumbra mucho si se usa sin necesidad.</li>
+</ul>
+<h4>Deslumbramiento</h4>
+<p>Si te deslumbran, reduce la velocidad o detente si es preciso, sin frenar bruscamente, y aparta la vista dirigiéndola hacia el borde derecho de la calzada. Al recuperar la visión, continúa. Para no deslumbrar tú: cambia a luz de cruce con antelación suficiente.</p>
+<h4>Averías del alumbrado</h4>
+<p>Si de noche te quedas sin alumbrado, saca el vehículo de la calzada si es posible y señalízalo (luz de posición si funciona, V-16). Circular de noche sin luces por vía insuficientemente iluminada es una de las conductas más peligrosas.</p>
+<div class="dato"><b>Clave de examen:</b> la luz antiniebla trasera solo con niebla espesa, lluvia MUY intensa o nevada intensa; la delantera es más flexible. En un carril reversible, luz de cruce siempre, también de día.</div>
+`},
+{t:"Señalización: jerarquía y tipos", h:`
+<h4>Orden de prioridad entre señales</h4>
+<p>De mayor a menor prioridad:</p>
+<ul>
+<li>1º <b>Señales y órdenes de los agentes</b> de circulación.</li>
+<li>2º <b>Señalización circunstancial</b> (balizamiento por obras, conos, paneles) y de <b>obligación temporal</b>.</li>
+<li>3º <b>Semáforos</b>.</li>
+<li>4º <b>Señales verticales</b>.</li>
+<li>5º <b>Marcas viales</b>.</li>
+</ul>
+<p>Si hay contradicción, se obedece la de mayor prioridad. Si una señal temporal de obras (fondo amarillo) contradice a una permanente, prevalece la <b>temporal</b>.</p>
+<h4>Ámbito de las señales</h4>
+<ul>
+<li>Las señales situadas en la entrada de un poblado rigen en todo el poblado, salvo señalización distinta en tramos concretos.</li>
+<li>Una señal de prohibición o restricción rige desde donde está colocada hasta la próxima intersección o hasta la señal de fin de prohibición.</li>
+<li>Las señales de peligro se colocan, en general, entre 150 y 250 m antes del peligro en vías interurbanas.</li>
+</ul>
+<h4>Panel de mensajes variable y señalización de obras</h4>
+<p>Los paneles luminosos informan de incidencias en tiempo real (con la plataforma DGT 3.0 muestran también avisos de vehículos detenidos con la baliza V-16 activada). En obras, la señalización tiene fondo amarillo y puede incluir semáforos portátiles, banderas y personal con paletas.</p>
+<div class="dato"><b>Clave de examen:</b> memoriza la jerarquía: agentes → circunstancial/temporal → semáforos → verticales → marcas viales. Cae constantemente.</div>
+`},
+{t:"Documentación, permiso por puntos y sanciones", h:`
+<h4>Documentación del conductor y del vehículo</h4>
+<ul>
+<li><b>Del conductor:</b> permiso de conducción válido y en vigor.</li>
+<li><b>Del vehículo:</b> permiso de circulación, ficha técnica (con la ITV en vigor) y justificante del seguro obligatorio. La documentación puede mostrarse en formato digital (app miDGT).</li>
+<li><b>ITV de turismos:</b> exentos los 4 primeros años; cada 2 años entre los 4 y los 10; anual a partir de 10 años. Circular con la ITV caducada: 200 €; con ITV desfavorable solo se puede circular para ir al taller y volver a pasar la inspección.</li>
+</ul>
+<h4>El permiso por puntos</h4>
+<ul>
+<li>Saldo inicial: <b>8 puntos</b> para noveles; a los 3 años sin sanciones se pasa a 12; el máximo por buen comportamiento es de <b>15 puntos</b>.</li>
+<li>Infracciones que más puntos restan: conducir con presencia de drogas o superando tasas de alcohol (<b>6 puntos</b>), usar el móvil en la mano (<b>6</b>), no usar cinturón, casco o SRI (<b>4</b>), exceso de velocidad grave (2 a 6 según exceso), adelantar con peligro a ciclistas (<b>6</b>), arrojar objetos que puedan producir incendios (4).</li>
+<li>Perder todos los puntos supone la pérdida de vigencia del permiso: hay que hacer un curso de sensibilización y aprobar de nuevo el teórico.</li>
+<li>Los puntos se recuperan: 2 años sin sanciones firmes restauran el saldo inicial; cursos de sensibilización permiten recuperar hasta 6 puntos.</li>
+</ul>
+<h4>Conductor novel</h4>
+<ul>
+<li>Tasa de alcohol reducida (0,15 mg/l aire) durante los 2 primeros años.</li>
+<li>Debe llevar la placa <b>L</b> (fondo verde) visible en la parte trasera durante 1 año.</li>
+</ul>
+<h4>Delitos contra la seguridad vial</h4>
+<p>Conducir sin permiso (nunca obtenido o retirado judicialmente), superar el doble de la tasa de alcohol, conducir bajo influencia de drogas, exceso de velocidad delictivo, conducción temeraria y negarse a las pruebas: se juzgan por la vía <b>penal</b>.</p>
+<div class="dato"><b>Clave de examen:</b> novel = 8 puntos de saldo inicial y tasa 0,15 mg/l. El máximo de puntos que se puede llegar a tener es 15.</div>
+`},
+{t:"Seguridad activa y pasiva: cinturón, SRI, casco y airbag", h:`
+<h4>Seguridad activa vs. pasiva</h4>
+<p><b>Activa:</b> evita el accidente (frenos ABS, ESP, neumáticos, dirección, suspensión, alumbrado). <b>Pasiva:</b> reduce las consecuencias cuando ya se ha producido (cinturón, airbag, carrocería deformable, reposacabezas, SRI).</p>
+<h4>Cinturón de seguridad</h4>
+<ul>
+<li>Obligatorio para todos los ocupantes, en todas las plazas y en todo tipo de vías, también en ciudad. No llevarlo: 200 € y <b>4 puntos</b> (cada ocupante mayor de edad responde de su propia multa; el conductor es responsable de que los menores viajen correctamente sujetos).</li>
+<li>El cinturón debe ir bien colocado: banda diagonal sobre la clavícula y banda ventral sobre las caderas, nunca bajo el brazo ni con pinzas.</li>
+<li>Embarazadas: obligatorio, con la banda ventral por debajo del abdomen.</li>
+</ul>
+<h4>Sistemas de retención infantil (SRI)</h4>
+<ul>
+<li>Los menores con estatura <b>igual o inferior a 135 cm</b> deben usar un SRI adaptado a su talla y peso, y viajar en los <b>asientos traseros</b>.</li>
+<li>Excepciones para ir delante: que el vehículo no tenga asientos traseros, que estén ocupados por otros menores o que no se puedan instalar allí todos los SRI. Si va delante en sentido contrario a la marcha, hay que <b>desactivar el airbag frontal</b>.</li>
+</ul>
+<h4>Casco</h4>
+<p>Obligatorio y homologado para motocicletas y ciclomotores (conductor y pasajero). En bicicleta: obligatorio para menores de 16 años siempre, y para todos en vías interurbanas.</p>
+<h4>Reposacabezas y airbag</h4>
+<p>El reposacabezas previene el <b>latigazo cervical</b>: su centro debe quedar a la altura de los ojos/parte superior de la cabeza y cerca de la nuca. El airbag complementa al cinturón, nunca lo sustituye; sentarse demasiado cerca del volante es peligroso.</p>
+<div class="dato"><b>Clave de examen:</b> 135 cm es la cifra mágica de los SRI. El airbag sin cinturón puede causar lesiones graves: son complementarios.</div>
+`},
+{t:"Emergencias en carretera y baliza V-16", h:`
+<h4>Vehículo inmovilizado en la vía</h4>
+<ul>
+<li>Enciende la señal de emergencia (warning) y, si es posible, saca el vehículo fuera de la calzada.</li>
+<li>Desde el <b>1 de enero de 2026</b>, la señalización se hace con la <b>baliza V-16 conectada</b>: se coloca en la parte más alta posible del vehículo (preferiblemente el techo) <b>sin necesidad de bajarse</b>, y emite luz amarilla intermitente 360º además de enviar automáticamente la ubicación a la plataforma DGT 3.0. Los triángulos ya no son válidos para vehículos matriculados en España.</li>
+<li>Los ocupantes deben abandonar el vehículo por el lado contrario al tráfico y situarse <b>detrás de las protecciones</b> (quitamiedos) o lo más lejos posible de la calzada, con el chaleco reflectante puesto (obligatorio para el conductor que salga a la calzada o arcén en vía interurbana).</li>
+</ul>
+<h4>Comportamiento ante un accidente: conducta PAS</h4>
+<ul>
+<li><b>P — Proteger:</b> estaciona en lugar seguro, warning y V-16, apaga el motor del accidentado, inmoviliza su vehículo. No fumes cerca.</li>
+<li><b>A — Avisar:</b> llama al <b>112</b> indicando lugar exacto, número de heridos y su estado aparente.</li>
+<li><b>S — Socorrer:</b> aplica primeros auxilios básicos <b>sin mover a los heridos</b> (salvo peligro inminente como incendio), no les quites el casco a los motoristas (solo lo harán sanitarios o si hay parada respiratoria y sabes hacerlo entre dos personas), no les des agua ni comida, tápalos para evitar la hipotermia y háblales para tranquilizarlos.</li>
+</ul>
+<h4>Primeros auxilios básicos</h4>
+<ul>
+<li>Herido inconsciente que respira: posición lateral de seguridad (si no hay sospecha de lesión medular, en cuyo caso no moverlo).</li>
+<li>No respira: reanimación cardiopulmonar (RCP), 30 compresiones / 2 ventilaciones, 100-120 compresiones por minuto.</li>
+<li>Hemorragia: comprimir directamente sobre la herida con un paño limpio.</li>
+</ul>
+<div class="dato"><b>Clave de examen:</b> PAS = Proteger, Avisar, Socorrer, en ese orden. Al motorista accidentado no se le quita el casco. Y desde 2026, la V-16 conectada sustituye a los triángulos.</div>
+`},
+{t:"Mecánica básica, mantenimiento y medio ambiente", h:`
+<h4>Neumáticos</h4>
+<ul>
+<li>Profundidad mínima del dibujo: <b>1,6 mm</b> en las ranuras principales. Un neumático desgastado alarga la frenada y favorece el <b>aquaplaning</b> (pérdida de contacto con el asfalto por una capa de agua: si ocurre, sujeta el volante, levanta el pie del acelerador suavemente y no frenes bruscamente).</li>
+<li>Presión: revísala <b>en frío</b> al menos una vez al mes y antes de viajes largos, incluida la rueda de repuesto. Presión baja = más consumo, más desgaste y riesgo de reventón.</li>
+</ul>
+<h4>Niveles y elementos a revisar</h4>
+<ul>
+<li>Aceite del motor (con el vehículo en llano y el motor frío o tras unos minutos parado), líquido refrigerante (nunca abrir el tapón en caliente), líquido de frenos (si baja, revisar el sistema), limpiaparabrisas.</li>
+<li>Frenos: si el pedal se hunde o el coche se desvía al frenar, al taller. El ABS evita el bloqueo de las ruedas y permite mantener la dirección.</li>
+<li>Alumbrado: comprobar funcionamiento y reglaje (mal reglado deslumbra o ilumina poco).</li>
+</ul>
+<h4>Conducción eficiente</h4>
+<ul>
+<li>Arranca sin pisar el acelerador; usa marchas largas y bajas revoluciones; mantén velocidad uniforme; anticípate para frenar con el motor; apaga el motor en paradas prolongadas.</li>
+<li>El aire acondicionado aumenta el consumo (en torno al 10-20%); a alta velocidad consume menos que llevar las ventanillas abiertas.</li>
+<li>La baca y la carga aumentan el consumo; retírala si no la usas.</li>
+</ul>
+<h4>Etiquetas ambientales y ZBE</h4>
+<p>Los distintivos ambientales de la DGT (0 emisiones azul, ECO, C verde, B amarilla) determinan el acceso a las <b>Zonas de Bajas Emisiones</b> (ZBE), obligatorias en municipios de más de 50.000 habitantes y controladas por cámaras. Circular por una ZBE sin autorización: multa de 200 €.</p>
+<div class="dato"><b>Clave de examen:</b> 1,6 mm de dibujo mínimo; presión en frío; ante aquaplaning no frenar bruscamente; el ABS permite seguir dirigiendo mientras frenas a fondo.</div>
+`},
+{t:"Otros usuarios: peatones, ciclistas, motoristas y VMP", h:`
+<h4>Peatones</h4>
+<ul>
+<li>Son el colectivo más vulnerable. En pasos de peatones, detente siempre que un peatón muestre intención de cruzar; la prioridad del peatón en el paso es casi absoluta.</li>
+<li>Fuera de poblado, los peatones deben circular por su <b>izquierda</b> (viendo venir el tráfico de frente), salvo excepciones, y de noche llevar elemento reflectante si van por la calzada o arcén.</li>
+</ul>
+<h4>Ciclistas</h4>
+<ul>
+<li>Adelantamiento: separación lateral mínima de <b>1,5 m</b>, cambiando de carril por completo en calzadas de más de un carril por sentido; en convencionales se puede pisar la línea continua para dejar espacio si es seguro. Adelantar con peligro para el ciclista: 6 puntos.</li>
+<li>Los ciclistas pueden circular en <b>paralelo, en columna de a dos</b>, orillándose lo máximo posible; de noche con luces y prenda reflectante en interurbana.</li>
+<li>En un grupo de ciclistas, si el primero ha entrado en una glorieta o cruce, el grupo entero tiene prioridad.</li>
+</ul>
+<h4>Motoristas</h4>
+<p>Su vulnerabilidad es alta: mantén mayor distancia de seguridad, revisa el ángulo muerto antes de cambiar de carril y extrema el cuidado con el firme deslizante que a ti apenas te afecta.</p>
+<h4>VMP (patinetes eléctricos)</h4>
+<ul>
+<li>Circulan a un máximo de <b>25 km/h</b> y tienen <b>prohibido</b> circular por aceras, travesías, vías interurbanas, autopistas, autovías y túneles urbanos.</li>
+<li>Prohibido: usar auriculares o móvil, conducir con tasas de alcohol o drogas (mismas sanciones que el resto de conductores), llevar pasajero. Casco: obligatorio según ordenanza municipal (y recomendado siempre).</li>
+<li>Desde 2026, determinados VMP (por peso o velocidad) deben contar con <b>seguro de responsabilidad civil</b>; los nuevos VMP comercializados deben estar certificados.</li>
+</ul>
+<div class="dato"><b>Clave de examen:</b> el examen actual insiste mucho en los usuarios vulnerables: 1,5 m con ciclistas, peatón manda en el paso, VMP nunca por la acera ni por interurbanas.</div>
+`},
+{t:"Conducción en condiciones adversas", h:`
+<h4>Lluvia</h4>
+<ul>
+<li>Las primeras gotas tras un periodo seco son las más peligrosas: el polvo y la grasa forman una película deslizante.</li>
+<li>Aumenta la distancia de seguridad (mínimo el doble), reduce la velocidad, enciende la luz de cruce si la visibilidad disminuye y evita frenazos y giros bruscos. Ante aquaplaning: sujeta firme el volante y levanta suavemente el pie del acelerador.</li>
+</ul>
+<h4>Niebla</h4>
+<ul>
+<li>Luz de cruce y antiniebla delantera; la <b>antiniebla trasera solo con niebla espesa</b>. La luz de carretera es contraproducente: se refleja en la niebla y deslumbra al propio conductor.</li>
+<li>Aumenta la distancia, usa como referencia las marcas viales de la derecha y no te pegues a las luces del que va delante.</li>
+</ul>
+<h4>Nieve y hielo</h4>
+<ul>
+<li>Arranca en 2ª si es necesario para no patinar, circula con marchas largas y suavidad, frena con el motor. Cadenas o neumáticos de invierno cuando lo exija la señalización.</li>
+<li>El hielo es traicionero en zonas de umbría, puentes y viaductos, incluso con sol. La <b>placa de hielo</b> apenas se ve.</li>
+</ul>
+<h4>Viento</h4>
+<p>Con viento lateral fuerte, sujeta el volante con firmeza y reduce la velocidad; precaución al adelantar o cruzarte con camiones (efecto pantalla: al rebasarlos, una racha puede desplazarte) y a la salida de túneles y puentes.</p>
+<h4>Noche</h4>
+<p>De noche se ve peor y se calcula peor la distancia y la velocidad de los demás. Aumenta la distancia de seguridad, no mires directamente a los faros que se aproximan y mantén limpios cristales y ópticas.</p>
+<div class="dato"><b>Clave de examen:</b> con niebla, jamás luz de carretera. Con lluvia, las primeras gotas son las más resbaladizas. El hielo abunda en puentes y zonas de sombra.</div>
+`},
+{t:"El examen teórico de la DGT: cómo es y cómo aprobarlo", h:`
+<h4>Formato oficial</h4>
+<ul>
+<li><b>30 preguntas</b> tipo test con <b>3 opciones</b> de respuesta cada una.</li>
+<li><b>30 minutos</b> de tiempo.</li>
+<li>Se aprueba con un máximo de <b>3 errores</b> (las preguntas sin contestar cuentan como error). Es decir: mínimo 27 aciertos.</li>
+<li>Se realiza en ordenador en las Jefaturas de Tráfico (o en aula de examen concertada). Resultado disponible en la web de la DGT y en miDGT, normalmente en 24-48 h.</li>
+<li>Si apruebas, el teórico tiene una validez de <b>2 años</b> para presentarte al práctico, con un máximo de convocatorias según tasas abonadas (cada tasa da derecho a dos convocatorias).</li>
+</ul>
+<h4>El nuevo enfoque desde 2026</h4>
+<p>La DGT está renovando el examen para que sea menos memorístico y más práctico: más preguntas sobre <b>situaciones reales de tráfico</b>, percepción del riesgo, anticipación y toma de decisiones, además de incluir las señales y normas más recientes (baliza V-16, VMP, ZBE, pasillo de emergencia). Por eso esta app insiste tanto en las novedades.</p>
+<h4>Estrategia para el día del examen</h4>
+<ul>
+<li>Lee cada pregunta <b>dos veces</b>: la DGT juega con los "no", "salvo", "excepto" y "como norma general".</li>
+<li>Si dudas entre dos opciones, piensa cuál es la conducta más <b>prudente y segura</b>: suele ser la correcta.</li>
+<li>Responde primero las que sabes seguro; marca las dudosas y vuelve al final. Con 30 minutos sobra tiempo: úsalo para repasar.</li>
+<li>Cuidado con las cifras: son el terreno favorito del examen (tasas de alcohol, distancias, plazos de ITV, 135 cm, 1,5 m, 15 m de marcha atrás…).</li>
+<li>Nunca dejes preguntas en blanco: cuentan como fallo, así que ante la duda, responde.</li>
+</ul>
+<div class="dato"><b>Clave de examen:</b> 30 preguntas, 30 minutos, máximo 3 fallos. Las preguntas en blanco restan igual que los errores: contesta siempre.</div>
+`}
+];
+/* ============================================================
+   SEÑALES · dibujadas en SVG con plantillas por forma
+============================================================ */
+const F = {
+  tri(g){return `<svg viewBox="0 0 100 100"><path d="M50 6 L96 88 L4 88 Z" fill="#fff" stroke="#D7263D" stroke-width="9" stroke-linejoin="round"/>${g}</svg>`},
+  triInv(g){return `<svg viewBox="0 0 100 100"><path d="M4 12 L96 12 L50 94 Z" fill="#fff" stroke="#D7263D" stroke-width="9" stroke-linejoin="round"/>${g}</svg>`},
+  proh(g){return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#fff" stroke="#D7263D" stroke-width="10"/>${g}</svg>`},
+  prohBarra(g){return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#fff" stroke="#D7263D" stroke-width="10"/>${g}<line x1="19" y1="81" x2="81" y2="19" stroke="#D7263D" stroke-width="9"/></svg>`},
+  obl(g){return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#0A4FA0"/>${g}</svg>`},
+  fin(g){return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#fff" stroke="#8A8F98" stroke-width="7"/>${g}<line x1="22" y1="78" x2="78" y2="22" stroke="#4A4F58" stroke-width="6"/><line x1="30" y1="84" x2="86" y2="28" stroke="#4A4F58" stroke-width="3"/><line x1="14" y1="70" x2="70" y2="14" stroke="#4A4F58" stroke-width="3"/></svg>`},
+  ind(g,c="#0A4FA0"){return `<svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="10" fill="${c}"/>${g}</svg>`},
+  stop(){return `<svg viewBox="0 0 100 100"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#D7263D" stroke="#fff" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Saira,sans-serif" font-weight="900" font-size="27" fill="#fff">STOP</text></svg>`},
+  rombo(g){return `<svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="8" transform="rotate(45 50 50)" fill="#fff" stroke="#C8CDD4" stroke-width="2"/><rect x="27" y="27" width="46" height="46" rx="5" transform="rotate(45 50 50)" fill="#F5C400"/>${g}</svg>`}
+};
+const coche='M25 55 q3 -12 12 -12 h26 q9 0 12 12 h6 q4 0 4 5 v6 h-8 a7 7 0 0 1 -14 0 h-22 a7 7 0 0 1 -14 0 h-8 v-6 q0 -5 4 -5 z';
+const cocheN=(x=0,y=0,c='#1B2430',s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="${coche}" fill="${c}"/>`;
+const SENALES=[
+/* ---- PELIGRO ---- */
+{c:"P-1",cat:"Peligro",n:"Intersección con prioridad",d:"Te acercas a una intersección donde tienes prioridad de paso.",s:F.tri('<line x1="50" y1="30" x2="50" y2="80" stroke="#1B2430" stroke-width="9"/><line x1="30" y1="52" x2="70" y2="52" stroke="#1B2430" stroke-width="7"/>')},
+{c:"P-2",cat:"Peligro",n:"Intersección con prioridad a la derecha",d:"Cruce con una vía a la derecha cuyos conductores deben cederte el paso.",s:F.tri('<line x1="50" y1="30" x2="50" y2="80" stroke="#1B2430" stroke-width="9"/><line x1="50" y1="52" x2="74" y2="52" stroke="#1B2430" stroke-width="7"/>')},
+{c:"P-3",cat:"Peligro",n:"Semáforo",d:"Próximo semáforo. Si las luces están apagadas o intermitentes, extrema la precaución.",s:F.tri('<rect x="42" y="30" width="16" height="46" rx="4" fill="#1B2430"/><circle cx="50" cy="39" r="5" fill="#D7263D"/><circle cx="50" cy="53" r="5" fill="#F5C400"/><circle cx="50" cy="67" r="5" fill="#178A56"/>')},
+{c:"P-4",cat:"Peligro",n:"Intersección con circulación giratoria",d:"Próxima glorieta. Recuerda: dentro de ella tienen prioridad quienes ya circulan.",s:F.tri('<circle cx="50" cy="55" r="16" fill="none" stroke="#1B2430" stroke-width="8"/><path d="M50 39 l-7 -8 M50 39 l9 -6" stroke="#1B2430" stroke-width="5" fill="none"/>')},
+{c:"P-13a",cat:"Peligro",n:"Curva peligrosa hacia la derecha",d:"Curva peligrosa a la derecha. Reduce la velocidad antes de entrar en ella.",s:F.tri('<path d="M42 78 V56 q0 -12 12 -12 h10" stroke="#1B2430" stroke-width="9" fill="none"/><path d="M58 34 l12 10 -14 6 z" fill="#1B2430"/>')},
+{c:"P-14a",cat:"Peligro",n:"Curvas peligrosas",d:"Sucesión de curvas peligrosas próximas, la primera hacia la derecha.",s:F.tri('<path d="M40 80 q16 -6 8 -18 t8 -18 q4 -6 12 -8" stroke="#1B2430" stroke-width="8" fill="none"/>')},
+{c:"P-15",cat:"Peligro",n:"Resalto",d:"Badén o resalto en la vía. Reduce la velocidad.",s:F.tri('<path d="M26 72 h14 q10 -14 20 0 h14" stroke="#1B2430" stroke-width="8" fill="none"/>')},
+{c:"P-15a",cat:"Peligro",n:"Perfil irregular",d:"Firme en mal estado o con baches. Modera la velocidad.",s:F.tri('<path d="M24 70 h10 q6 -12 12 0 h6 q6 -12 12 0 h12" stroke="#1B2430" stroke-width="7" fill="none"/>')},
+{c:"P-16a",cat:"Peligro",n:"Bajada con fuerte pendiente",d:"Descenso pronunciado (el porcentaje indica la pendiente). Frena con el motor.",s:F.tri('<path d="M24 76 L76 76 L76 48 Z" fill="#1B2430"/><text x="34" y="70" font-size="15" font-weight="700" fill="#1B2430">10%</text>')},
+{c:"P-17",cat:"Peligro",n:"Estrechamiento de calzada",d:"La calzada se estrecha por ambos lados. Puede haber que ceder el paso.",s:F.tri('<path d="M36 78 L44 50 L44 30 M64 78 L56 50 L56 30" stroke="#1B2430" stroke-width="7" fill="none"/>')},
+{c:"P-18",cat:"Peligro",n:"Obras",d:"Tramo en obras. Atención a operarios, maquinaria y señalización amarilla temporal.",s:F.tri('<path d="M35 76 l10 -30 h10 l10 30 z" fill="none" stroke="#1B2430" stroke-width="5"/><path d="M38 62 h24 M42 50 h16" stroke="#1B2430" stroke-width="4"/><circle cx="50" cy="38" r="5" fill="#1B2430"/>')},
+{c:"P-19",cat:"Peligro",n:"Pavimento deslizante",d:"Riesgo de deslizamiento por lluvia, hielo o gravilla. Suaviza maniobras.",s:F.tri(cocheN(14,8,'#1B2430',.72)+'<path d="M30 82 q6 -5 12 0 M58 82 q6 -5 12 0" stroke="#1B2430" stroke-width="4" fill="none"/>')},
+{c:"P-20",cat:"Peligro",n:"Peatones",d:"Zona frecuentada por peatones. Modera la velocidad.",s:F.tri('<circle cx="47" cy="36" r="6" fill="#1B2430"/><path d="M47 42 l-6 16 -6 18 M47 42 l6 14 8 4 M41 58 h12 l4 18" stroke="#1B2430" stroke-width="5" fill="none"/>')},
+{c:"P-21",cat:"Peligro",n:"Niños",d:"Cerca de un colegio o zona de juegos. Extrema la precaución.",s:F.tri('<circle cx="42" cy="38" r="5" fill="#1B2430"/><circle cx="60" cy="42" r="4" fill="#1B2430"/><path d="M42 43 l-4 16 -5 18 M42 43 l8 12 M60 46 l-3 12 -4 16 M60 46 l6 10" stroke="#1B2430" stroke-width="4.5" fill="none"/>')},
+{c:"P-22",cat:"Peligro",n:"Ciclistas",d:"Paso o zona frecuentada por ciclistas. Recuerda el 1,5 m de separación.",s:F.tri('<circle cx="36" cy="70" r="9" fill="none" stroke="#1B2430" stroke-width="5"/><circle cx="66" cy="70" r="9" fill="none" stroke="#1B2430" stroke-width="5"/><path d="M36 70 l12 -22 h12 l6 22 M48 48 h-8" stroke="#1B2430" stroke-width="5" fill="none"/>')},
+{c:"P-23",cat:"Peligro",n:"Paso de animales domésticos",d:"Posible presencia de ganado en la vía.",s:F.tri('<path d="M30 72 v-14 q0 -8 10 -8 h18 q10 0 10 8 v14 M40 50 l-4 -8 h8 M68 58 h8" stroke="#1B2430" stroke-width="5" fill="none"/>')},
+{c:"P-24",cat:"Peligro",n:"Paso de animales en libertad",d:"Zona con animales salvajes (jabalíes, ciervos…). Frecuente al amanecer y anochecer.",s:F.tri('<path d="M32 74 l6 -18 8 4 6 -14 12 6 6 -10 M44 60 l-2 14 M58 52 l-2 20" stroke="#1B2430" stroke-width="5" fill="none"/>')},
+{c:"P-25",cat:"Peligro",n:"Circulación en los dos sentidos",d:"La calzada pasa a ser de doble sentido. Prohibido invadir el carril contrario.",s:F.tri('<path d="M42 34 v40 M58 74 v-40" stroke="#1B2430" stroke-width="8"/><path d="M42 34 l-8 12 h16 z M58 74 l-8 -12 h16 z" fill="#1B2430"/>')},
+{c:"P-26",cat:"Peligro",n:"Desprendimiento",d:"Riesgo de caída de piedras a la calzada.",s:F.tri('<path d="M62 30 v46 h8 M60 36 l-8 4 M58 46 l-10 2 M56 58 l-9 4" stroke="#1B2430" stroke-width="4" fill="none"/><circle cx="40" cy="66" r="4" fill="#1B2430"/><circle cx="34" cy="76" r="3" fill="#1B2430"/>')},
+{c:"P-33",cat:"Peligro",n:"Visibilidad reducida",d:"Tramo con niebla, lluvia o humo frecuentes. Enciende la luz de cruce.",s:F.tri(cocheN(16,4,'#1B2430',.62)+'<path d="M26 68 h48 M30 76 h40" stroke="#1B2430" stroke-width="5"/>')},
+{c:"P-34",cat:"Peligro",n:"Pavimento resbaladizo por hielo o nieve",d:"Riesgo de placas de hielo o nieve, típico de umbrías y puentes.",s:F.tri('<path d="M50 32 v44 M50 40 l-8 -6 M50 40 l8 -6 M50 68 l-8 6 M50 68 l8 6 M32 44 l36 20 M32 64 l36 -20" stroke="#1B2430" stroke-width="4" fill="none"/>')},
+/* ---- PRIORIDAD ---- */
+{c:"R-1",cat:"Prioridad",n:"Ceda el paso",d:"Cede el paso a los vehículos de la vía a la que te aproximas. Detente si es preciso.",s:F.triInv('')},
+{c:"R-2",cat:"Prioridad",n:"Detención obligatoria (STOP)",d:"Detención total obligatoria ante la línea de detención y ceder el paso.",s:F.stop()},
+{c:"R-3",cat:"Prioridad",n:"Calzada con prioridad",d:"Circulas por una vía con prioridad sobre las transversales.",s:`<svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="8" transform="rotate(45 50 50)" fill="#fff" stroke="#C8CDD4" stroke-width="2"/><rect x="28" y="28" width="44" height="44" rx="5" transform="rotate(45 50 50)" fill="#F5C400" stroke="#fff" stroke-width="3"/></svg>`},
+{c:"R-4",cat:"Prioridad",n:"Fin de prioridad",d:"Tu vía deja de tener prioridad sobre las demás.",s:`<svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="8" transform="rotate(45 50 50)" fill="#fff" stroke="#C8CDD4" stroke-width="2"/><rect x="28" y="28" width="44" height="44" rx="5" transform="rotate(45 50 50)" fill="#F5C400" stroke="#fff" stroke-width="3"/><line x1="26" y1="74" x2="74" y2="26" stroke="#4A4F58" stroke-width="7"/></svg>`},
+{c:"R-5",cat:"Prioridad",n:"Prioridad al sentido contrario",d:"En el estrechamiento, cede el paso a quien viene de frente (flecha roja: tú).",s:F.proh('<path d="M38 72 v-40 M62 32 v40" stroke="none"/><path d="M40 74 v-36 M40 38 l-7 10 h14 z" fill="#D7263D" stroke="#D7263D" stroke-width="5"/><path d="M62 30 v36 M62 66 l-7 -10 h14 z" fill="#1B2430" stroke="#1B2430" stroke-width="5"/>')},
+{c:"R-6",cat:"Prioridad",n:"Prioridad respecto al sentido contrario",d:"En el estrechamiento tienes prioridad frente a quien viene de frente (tu flecha, blanca, es la grande).",s:F.ind('<path d="M38 76 v-40 M38 40 l-8 11 h16 z" fill="#fff" stroke="#fff" stroke-width="5"/><path d="M63 26 v38 M63 62 l-6 -9 h12 z" fill="#E86A6A" stroke="#E86A6A" stroke-width="4"/>')},
+/* ---- PROHIBICIÓN ---- */
+{c:"R-100",cat:"Prohibición",n:"Circulación prohibida",d:"Prohibida la circulación de toda clase de vehículos en ambos sentidos.",s:F.proh('')},
+{c:"R-101",cat:"Prohibición",n:"Entrada prohibida (dirección prohibida)",d:"Prohibido entrar: la vía es de sentido contrario al tuyo.",s:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#D7263D"/><rect x="22" y="43" width="56" height="14" rx="3" fill="#fff"/></svg>`},
+{c:"R-102",cat:"Prohibición",n:"Entrada prohibida a vehículos de motor",d:"No pueden entrar los vehículos de motor (sí bicicletas, por ejemplo).",s:F.proh(cocheN(11,-6,'#1B2430',.7)+'<path d="M38 76 q3 -7 9 -7 h8 q6 0 8 7 z" fill="#1B2430"/><circle cx="44" cy="80" r="3.5" fill="#1B2430"/><circle cx="58" cy="80" r="3.5" fill="#1B2430"/>')},
+{c:"R-103",cat:"Prohibición",n:"Entrada prohibida a vehículos de motor, salvo motos de dos ruedas",d:"Prohibido a coches y demás automóviles; las motocicletas sin sidecar sí pueden pasar.",s:F.proh(cocheN(11,2,'#1B2430',.75))},
+{c:"R-114",cat:"Prohibición",n:"Entrada prohibida a ciclos",d:"Prohibida la entrada a bicicletas y demás ciclos.",s:F.proh('<circle cx="34" cy="64" r="10" fill="none" stroke="#1B2430" stroke-width="5"/><circle cx="68" cy="64" r="10" fill="none" stroke="#1B2430" stroke-width="5"/><path d="M34 64 l13 -24 h13 l8 24 M47 40 h-9" stroke="#1B2430" stroke-width="5" fill="none"/>')},
+{c:"R-116",cat:"Prohibición",n:"Entrada prohibida a peatones",d:"Prohibido el paso de peatones.",s:F.proh('<circle cx="48" cy="30" r="6" fill="#1B2430"/><path d="M48 36 l-6 16 -6 20 M48 36 l6 14 8 5 M42 52 h12 l5 20" stroke="#1B2430" stroke-width="5" fill="none"/>')},
+{c:"R-200",cat:"Prohibición",n:"Prohibido el paso sin detenerse",d:"Obligación de detenerse (aduana, peaje, control policial…). El texto indica el motivo.",s:F.proh('<rect x="26" y="42" width="48" height="15" fill="#D7263D"/><text x="50" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="Saira,sans-serif">CONTROL</text>')},
+{c:"R-300",cat:"Prohibición",n:"Separación mínima",d:"Prohibido circular a menos de la distancia indicada del vehículo precedente.",s:F.proh(cocheN(2,10,'#1B2430',.5)+cocheN(52,10,'#1B2430',.5)+'<path d="M30 74 h40 M30 74 l6 -4 M30 74 l6 4 M70 74 l-6 -4 M70 74 l-6 4" stroke="#1B2430" stroke-width="3.5" fill="none"/><text x="50" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#1B2430">70 m</text>')},
+{c:"R-301",cat:"Prohibición",n:"Velocidad máxima",d:"Prohibido superar la velocidad indicada (en km/h) desde la señal.",s:F.proh('<text x="50" y="63" text-anchor="middle" font-family="Saira,sans-serif" font-weight="900" font-size="38" fill="#1B2430">50</text>')},
+{c:"R-302",cat:"Prohibición",n:"Giro a la derecha prohibido",d:"Prohibido girar a la derecha en la próxima intersección.",s:F.prohBarra('<path d="M40 74 V52 q0 -10 10 -10 h8 M54 32 l12 10 -14 7 z" stroke="#1B2430" stroke-width="8" fill="#1B2430"/>')},
+{c:"R-303",cat:"Prohibición",n:"Giro a la izquierda prohibido",d:"Prohibido girar a la izquierda (y también dar media vuelta).",s:F.prohBarra('<path d="M60 74 V52 q0 -10 -10 -10 h-8 M46 32 l-12 10 14 7 z" stroke="#1B2430" stroke-width="8" fill="#1B2430"/>')},
+{c:"R-304",cat:"Prohibición",n:"Media vuelta prohibida",d:"Prohibido el cambio de sentido (la media vuelta). No prohíbe girar a la izquierda.",s:F.prohBarra('<path d="M60 76 V48 q0 -12 -11 -12 t-11 12 v6 M38 48 l-8 -10 M38 48 l9 -9" stroke="#1B2430" stroke-width="7" fill="none"/>')},
+{c:"R-305",cat:"Prohibición",n:"Adelantamiento prohibido",d:"Prohibido adelantar a vehículos de motor (salvo a motos de dos ruedas, si es posible).",s:F.proh(cocheN(6,12,'#D7263D',.58)+cocheN(50,12,'#1B2430',.58))},
+{c:"R-306",cat:"Prohibición",n:"Adelantamiento prohibido para camiones",d:"Los camiones de más de 3.500 kg no pueden adelantar.",s:F.proh('<rect x="12" y="42" width="30" height="20" rx="3" fill="#D7263D"/><rect x="12" y="34" width="14" height="12" rx="2" fill="#D7263D"/>'+cocheN(50,12,'#1B2430',.58))},
+{c:"R-307",cat:"Prohibición",n:"Parada y estacionamiento prohibidos",d:"Prohibido parar y estacionar en el lado de la vía donde está la señal.",s:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#0A4FA0" stroke="#D7263D" stroke-width="10"/><line x1="19" y1="81" x2="81" y2="19" stroke="#D7263D" stroke-width="8"/><line x1="19" y1="19" x2="81" y2="81" stroke="#D7263D" stroke-width="8"/></svg>`},
+{c:"R-308",cat:"Prohibición",n:"Estacionamiento prohibido",d:"Prohibido estacionar; la parada (máx. 2 min) sí está permitida.",s:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#0A4FA0" stroke="#D7263D" stroke-width="10"/><line x1="19" y1="81" x2="81" y2="19" stroke="#D7263D" stroke-width="8"/></svg>`},
+{c:"R-402",cat:"Obligación",n:"Intersección de sentido giratorio obligatorio",d:"Glorieta: obligatorio circular en el sentido de las flechas, dejando el centro a tu izquierda.",s:F.obl('<circle cx="50" cy="50" r="15" fill="none" stroke="#fff" stroke-width="6"/><path d="M50 27 l-8 -8 M50 27 l8 -7 M27 58 l-8 8 M27 58 l-2 -11 M73 45 l8 -8 M73 45 l2 11" stroke="#fff" stroke-width="5" fill="none"/>')},
+/* ---- OBLIGACIÓN ---- */
+{c:"R-400a",cat:"Obligación",n:"Sentido obligatorio (recto)",d:"Obligatorio seguir de frente.",s:F.obl('<path d="M50 78 V34 M50 30 l-11 14 h22 z" fill="#fff" stroke="#fff" stroke-width="7"/>')},
+{c:"R-400b",cat:"Obligación",n:"Sentido obligatorio (derecha)",d:"Obligatorio girar a la derecha.",s:F.obl('<path d="M30 76 V54 q0 -12 12 -12 h14 M52 30 l16 12 -16 12 z" fill="#fff" stroke="#fff" stroke-width="7"/>')},
+{c:"R-401a",cat:"Obligación",n:"Paso obligatorio (derecha)",d:"Obligatorio pasar por el lado de la flecha (dejar el obstáculo o refugio a la izquierda).",s:F.obl('<path d="M32 30 l24 24 -24 0 M40 38 v36" stroke="none"/><path d="M34 74 V52 L58 34 M58 30 l10 4 -6 12 z" fill="#fff" stroke="#fff" stroke-width="7"/>')},
+{c:"R-403a",cat:"Obligación",n:"Únicas direcciones permitidas",d:"Solo puedes seguir en las direcciones que indican las flechas (recto o derecha, por ejemplo).",s:F.obl('<path d="M44 78 V34 M44 30 l-10 13 h20 z M56 78 V62 q0 -8 8 -8 h4 M66 48 l12 6 -12 8 z" fill="#fff" stroke="#fff" stroke-width="6"/>')},
+{c:"R-407a",cat:"Obligación",n:"Vía reservada para ciclos",d:"Carril o vía obligatoria y exclusiva para bicicletas.",s:F.obl('<circle cx="36" cy="62" r="10" fill="none" stroke="#fff" stroke-width="5"/><circle cx="68" cy="62" r="10" fill="none" stroke="#fff" stroke-width="5"/><path d="M36 62 l13 -22 h12 l7 22 M49 40 h-9" stroke="#fff" stroke-width="5" fill="none"/>')},
+{c:"R-410",cat:"Obligación",n:"Camino reservado para peatones",d:"Vía de uso obligatorio y exclusivo para peatones.",s:F.obl('<circle cx="46" cy="30" r="6" fill="#fff"/><path d="M46 36 l-6 16 -5 20 M46 36 l7 14 8 4 M41 52 h12 l5 20 M60 34 a5 5 0 1 0 .1 0 M62 44 l-4 12 -3 16" stroke="#fff" stroke-width="4.5" fill="none"/>')},
+{c:"R-412",cat:"Obligación",n:"Cadenas para nieve",d:"Obligatorio circular con cadenas o neumáticos de invierno desde la señal.",s:F.obl('<circle cx="50" cy="50" r="22" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="7 6"/><circle cx="50" cy="50" r="10" fill="#fff"/>')},
+{c:"R-413",cat:"Obligación",n:"Alumbrado de corto alcance",d:"Obligatorio circular con la luz de cruce encendida (típica en túneles).",s:F.obl('<path d="M30 44 a14 16 0 0 1 0 22 z" fill="#fff"/><path d="M40 46 l26 8 M40 54 l26 8 M40 62 l26 8" stroke="#fff" stroke-width="4"/>')},
+/* ---- FIN DE PROHIBICIÓN ---- */
+{c:"R-500",cat:"Fin de prohibición",n:"Fin de prohibiciones",d:"Terminan todas las prohibiciones señaladas antes para vehículos en movimiento.",s:F.fin('')},
+{c:"R-501",cat:"Fin de prohibición",n:"Fin de velocidad máxima",d:"Fin de la limitación de velocidad indicada. Vuelven a regir los límites genéricos.",s:F.fin('<text x="50" y="62" text-anchor="middle" font-family="Saira,sans-serif" font-weight="800" font-size="30" fill="#9AA0A9">50</text>')},
+{c:"R-502",cat:"Fin de prohibición",n:"Fin de adelantamiento prohibido",d:"Termina la prohibición de adelantar.",s:F.fin(cocheN(6,12,'#9AA0A9',.55)+cocheN(50,12,'#9AA0A9',.55))},
+/* ---- INDICACIÓN ---- */
+{c:"S-1",cat:"Indicación",n:"Autopista",d:"Comienzo de autopista: rigen sus normas (mín. 60 km/h, prohibido peatones, ciclos, ciclomotores…).",s:F.ind('<path d="M30 82 q6 -30 14 -34 M70 82 q-6 -30 -14 -34 M44 48 h12 M40 62 h20 M36 74 h28" stroke="#fff" stroke-width="5" fill="none"/><path d="M28 40 h44 v-6 h-44 z" fill="#fff"/>')},
+{c:"S-1a",cat:"Indicación",n:"Autovía",d:"Comienzo de autovía. Normas similares a la autopista.",s:F.ind('<path d="M36 80 V50 q0 -10 8 -10 M64 80 V50 q0 -10 -8 -10" stroke="#fff" stroke-width="6" fill="none"/><rect x="26" y="30" width="48" height="7" fill="#fff"/>')},
+{c:"S-13",cat:"Indicación",n:"Situación de un paso para peatones",d:"Indica dónde está el paso de peatones. Detente si alguien va a cruzar.",s:F.ind('<path d="M20 84 L44 60 h32 L52 84 z" fill="#fff" opacity=".9"/><circle cx="52" cy="34" r="6" fill="#fff"/><path d="M52 40 l-7 16 -5 20 M52 40 l7 14 8 4 M46 55 h13 l5 20" stroke="#fff" stroke-width="5" fill="none"/>')},
+{c:"S-17",cat:"Indicación",n:"Estacionamiento",d:"Zona de estacionamiento autorizado.",s:F.ind('<text x="50" y="70" text-anchor="middle" font-family="Saira,sans-serif" font-weight="900" font-size="56" fill="#fff">P</text>')},
+{c:"S-19",cat:"Indicación",n:"Parada de autobuses",d:"Lugar reservado para parada de autobús: prohibido parar y estacionar en ella.",s:F.ind('<rect x="24" y="34" width="52" height="30" rx="6" fill="#fff"/><circle cx="34" cy="68" r="5" fill="#fff"/><circle cx="66" cy="68" r="5" fill="#fff"/><rect x="28" y="40" width="12" height="10" fill="#0A4FA0"/><rect x="44" y="40" width="12" height="10" fill="#0A4FA0"/><rect x="60" y="40" width="12" height="10" fill="#0A4FA0"/>')},
+{c:"S-28",cat:"Indicación",n:"Calle residencial",d:"Zona compartida: prioridad peatonal, velocidad máxima 20 km/h, permitidos los juegos.",s:F.ind('<rect x="20" y="56" width="34" height="24" fill="#fff"/><path d="M20 56 l17 -14 17 14" stroke="#fff" stroke-width="6" fill="none"/><circle cx="66" cy="56" r="5" fill="#fff"/><path d="M66 61 l-4 10 -3 12 M66 61 l5 9" stroke="#fff" stroke-width="4" fill="none"/><text x="64" y="86" font-size="13" font-weight="800" fill="#fff">20</text>')},
+{c:"S-30",cat:"Indicación",n:"Zona 30",d:"Zona urbana con velocidad limitada a 30 km/h y protección especial a peatones y ciclistas.",s:F.ind('<circle cx="50" cy="44" r="20" fill="#fff"/><circle cx="50" cy="44" r="20" fill="none" stroke="#D7263D" stroke-width="5"/><text x="50" y="51" text-anchor="middle" font-family="Saira,sans-serif" font-weight="900" font-size="19" fill="#1B2430">30</text><text x="50" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">ZONA</text>')},
+{c:"S-100",cat:"Indicación",n:"Poste de socorro (SOS)",d:"Indica un poste de auxilio en autopistas y autovías.",s:F.ind('<text x="50" y="63" text-anchor="middle" font-family="Saira,sans-serif" font-weight="900" font-size="30" fill="#fff">SOS</text>')},
+{c:"V-16",cat:"Indicación",n:"Baliza V-16 conectada",d:"Dispositivo obligatorio desde el 1-1-2026: luz amarilla 360º + geolocalización DGT 3.0. Sustituye a los triángulos.",s:`<svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="10" fill="#1F2937"/><path d="M50 22 l4 10 -8 0 z" fill="#FFB300"/><g stroke="#FFB300" stroke-width="4" stroke-linecap="round"><line x1="50" y1="14" x2="50" y2="22"/><line x1="30" y1="24" x2="36" y2="30"/><line x1="70" y1="24" x2="64" y2="30"/><line x1="22" y1="42" x2="31" y2="44"/><line x1="78" y1="42" x2="69" y2="44"/></g><rect x="38" y="42" width="24" height="16" rx="5" fill="#FFB300"/><rect x="32" y="58" width="36" height="14" rx="4" fill="#E6A100"/><rect x="28" y="72" width="44" height="8" rx="3" fill="#C88C00"/></svg>`}
+];
+/* ============================================================
+   NOVEDADES 2026
+============================================================ */
+const NOVEDADES=[
+{e:"Obligatorio desde el 1 de enero de 2026",t:"🚨 Baliza V-16 conectada: adiós a los triángulos",h:`
+<p>La <b>baliza V-16 conectada</b> es, desde el 1 de enero de 2026, el <b>único dispositivo válido</b> en España para señalizar un vehículo inmovilizado en la calzada o con la carga caída. Los triángulos de emergencia ya no son válidos para vehículos matriculados en España.</p>
+<ul>
+<li><b>Qué es:</b> una pequeña baliza amarilla que emite luz intermitente de alta intensidad en 360º durante al menos 30 minutos, con batería de vida útil mínima de 18 meses.</li>
+<li><b>Conectada:</b> al activarla envía automáticamente la ubicación del vehículo a la plataforma <b>DGT 3.0</b>, que la muestra en paneles de mensaje variable y navegadores. No necesita app, ni registro, ni datos personales: la información es anónima.</li>
+<li><b>Cómo se usa:</b> se guarda en la guantera, accesible; en caso de avería o accidente se activa en segundos y se coloca en la parte más alta del vehículo (preferiblemente el techo), <b>sin necesidad de bajarse ni caminar por la calzada</b>.</li>
+<li><b>Por qué:</b> cada año mueren en España unas 25 personas atropelladas tras bajar del vehículo, muchas colocando los triángulos, que exigían caminar como mínimo 100 metros por la calzada.</li>
+<li><b>Homologación:</b> debe estar certificada (IDIADA o LCOE) y figurar en la lista oficial de la DGT. No todas las balizas del mercado son válidas. No llevarla puede suponer una sanción de unos 80 €.</li>
+</ul>
+<div class="faq">
+<b>¿La V-16 llama al 112 o a la grúa?</b><p>No. Solo señaliza y envía la posición. Llamar a emergencias o a la asistencia sigue siendo cosa tuya.</p>
+<b>¿Me geolocaliza siempre?</b><p>No. Solo transmite la ubicación mientras está activada, de forma anónima y con fines de seguridad.</p>
+<b>¿Sirve en el extranjero?</b><p>Sí: un vehículo matriculado en España que la use cumple la normativa en los países del Convenio de Viena. Y los vehículos extranjeros en España pueden seguir usando triángulos.</p>
+</div>`},
+{e:"Refuerzo normativo 2026",t:"🛣️ Pasillo de emergencia en retenciones",h:`
+<p>Cuando en autopistas, autovías o vías de varios carriles se forme una retención, los conductores deben crear un <b>pasillo de emergencia</b> para que pasen los servicios de auxilio:</p>
+<ul>
+<li>Los vehículos del <b>carril izquierdo</b> se arriman lo máximo posible a la <b>izquierda</b>.</li>
+<li>Los de los <b>demás carriles</b> se arriman a la <b>derecha</b>, ocupando el arcén si es necesario.</li>
+<li>El pasillo queda entre el carril izquierdo y el contiguo, y solo pueden usarlo los vehículos de emergencia. No hacerlo puede acarrear sanción.</li>
+</ul>`},
+{e:"Nuevo enfoque",t:"📝 El examen teórico se moderniza",h:`
+<p>La DGT está transformando el examen para que sea <b>menos memorístico y más práctico</b>:</p>
+<ul>
+<li>Más preguntas sobre <b>situaciones reales de tráfico</b> y percepción del riesgo (incluidos vídeos en fases piloto).</li>
+<li>Se evalúa la <b>capacidad de anticipación y la toma de decisiones</b>, no solo la letra de la norma.</li>
+<li>Las <b>nuevas señales y normas</b> (V-16, VMP, ZBE, pasillo de emergencia) entran en el temario y en las preguntas.</li>
+</ul>
+<p>Traducción práctica para ti, Lucía: cuando dudes en una pregunta, elige siempre la respuesta más <b>prudente y segura</b>. Es la filosofía del nuevo examen.</p>`},
+{e:"Movilidad personal",t:"🛴 Patinetes (VMP): seguro y certificación",h:`
+<ul>
+<li>Determinados VMP (según peso y velocidad) deben contar con <b>seguro de responsabilidad civil obligatorio</b>.</li>
+<li>Los VMP comercializados deben estar <b>certificados</b> conforme al manual de características de la DGT.</li>
+<li>Se mantienen las reglas de siempre: máximo 25 km/h, prohibido circular por aceras y vías interurbanas, prohibidos los auriculares, tasa de alcohol como cualquier conductor y un solo ocupante.</li>
+</ul>`},
+{e:"Ciudades",t:"🏙️ Zonas de Bajas Emisiones (ZBE) con control por cámaras",h:`
+<p>Los municipios de más de 50.000 habitantes deben tener <b>ZBE</b> operativas. El acceso depende del <b>distintivo ambiental</b> del vehículo (0, ECO, C, B) y el control se hace con <b>cámaras automáticas</b>. Entrar sin autorización supone una multa de 200 € (con reducción por pronto pago). Antes de circular por una gran ciudad, comprueba su ordenanza de ZBE.</p>`}
+];
+/* ============================================================
+   BANCO DE PREGUNTAS · formato oficial: 3 opciones, 1 correcta
+   {q, o:[3 opciones], k:índice correcta, e:explicación}
+============================================================ */
+const BANCO=[
+{q:"¿Cuál es la velocidad máxima para un turismo en una autopista?",o:["100 km/h","120 km/h","130 km/h"],k:1,e:"En autopistas y autovías, los turismos y motocicletas pueden circular a un máximo de 120 km/h."},
+{q:"¿Y la velocidad mínima en esa misma autopista?",o:["60 km/h","45 km/h","No existe mínima"],k:0,e:"En autopistas y autovías la velocidad mínima es de 60 km/h."},
+{q:"En una carretera convencional, un turismo puede circular como máximo a…",o:["100 km/h","90 km/h","80 km/h"],k:1,e:"Desde 2019, el límite genérico en carreteras convencionales para turismos es de 90 km/h."},
+{q:"En una vía urbana con un solo carril por sentido, la velocidad máxima es…",o:["30 km/h","50 km/h","40 km/h"],k:0,e:"En vías urbanas de un único carril por sentido, el límite es de 30 km/h."},
+{q:"En una calle de plataforma única (calzada y acera al mismo nivel), el límite es…",o:["30 km/h","20 km/h","10 km/h"],k:1,e:"En vías de plataforma única el límite es de 20 km/h."},
+{q:"¿Puede un turismo superar el límite de velocidad para adelantar en una carretera convencional?",o:["Sí, en 20 km/h","Solo de día","No, en ningún caso"],k:2,e:"Desde 2021 está prohibido superar los límites de velocidad también para adelantar."},
+{q:"La tasa máxima de alcohol en aire espirado para un conductor novel es…",o:["0,25 mg/l","0,15 mg/l","0,00 mg/l"],k:1,e:"Los conductores noveles (menos de 2 años de permiso) y los profesionales tienen el límite en 0,15 mg/l de aire espirado."},
+{q:"Conducir con una tasa superior a 0,60 mg/l de aire espirado es…",o:["Una infracción muy grave","Un delito castigado en el Código Penal","Una infracción leve"],k:1,e:"Superar el doble de la tasa (0,60 mg/l) es delito: prisión de 3 a 6 meses, multa o trabajos, y privación del permiso de 1 a 4 años."},
+{q:"Negarse a realizar la prueba de alcoholemia requerida por un agente…",o:["Es un delito","Es una infracción grave con multa de 200 €","Solo tiene consecuencias si has bebido"],k:0,e:"Negarse a someterse a las pruebas de alcohol o drogas es un delito contra la seguridad vial."},
+{q:"¿Cuál es el único remedio eficaz para eliminar el alcohol del organismo?",o:["Café cargado y ducha fría","Dejar pasar el tiempo","Beber mucha agua"],k:1,e:"El alcohol solo se elimina con el paso del tiempo; los remedios caseros no reducen la tasa."},
+{q:"Usar el teléfono móvil sujetándolo con la mano mientras conduces supone la pérdida de…",o:["3 puntos","4 puntos","6 puntos"],k:2,e:"Desde la reforma de 2022, usar el móvil en la mano conduciendo resta 6 puntos."},
+{q:"¿Cuántos puntos tiene el saldo inicial de un conductor novel?",o:["12","8","15"],k:1,e:"Los nuevos conductores comienzan con 8 puntos; a los 3 años sin sanciones pasan a 12, y el máximo alcanzable es 15."},
+{q:"El máximo de puntos que puede llegar a acumular un conductor es…",o:["12","14","15"],k:2,e:"Con años sin sanciones se puede llegar al saldo máximo de 15 puntos."},
+{q:"No utilizar el cinturón de seguridad supone la pérdida de…",o:["4 puntos","2 puntos","No resta puntos, solo multa"],k:0,e:"No usar cinturón, casco o sistemas de retención infantil resta 4 puntos, además de 200 € de multa."},
+{q:"Los menores deben usar sistema de retención infantil (SRI) cuando su estatura sea…",o:["Inferior a 150 cm","Igual o inferior a 135 cm","Inferior a 120 cm"],k:1,e:"Los menores de estatura igual o inferior a 135 cm deben viajar con SRI y, como regla general, en los asientos traseros."},
+{q:"Si un menor viaja delante en un SRI orientado en sentido contrario a la marcha, debes…",o:["Desactivar el airbag frontal","Activar el airbag lateral","No es posible en ningún caso"],k:0,e:"Con el SRI a contramarcha en el asiento delantero, el airbag frontal debe estar desactivado."},
+{q:"¿Qué distancia lateral mínima debes dejar al adelantar a un ciclista?",o:["1 metro","1,5 metros","2 metros"],k:1,e:"El adelantamiento a ciclistas exige una separación lateral mínima de 1,5 metros; con peligro para el ciclista, la sanción es de 6 puntos."},
+{q:"En una glorieta sin señalizar, ¿quién tiene prioridad?",o:["Quien se incorpora por la derecha","Quien ya circula por el interior de la glorieta","El vehículo más rápido"],k:1,e:"Dentro de las glorietas la prioridad es de los vehículos que ya circulan por ellas."},
+{q:"En una intersección sin señalizar, la prioridad corresponde al vehículo que se aproxima…",o:["Por la izquierda","Por la derecha","Por la vía más ancha"],k:1,e:"La regla general en cruces sin señalizar es ceder el paso a quien viene por la derecha."},
+{q:"En un tramo estrecho con fuerte pendiente sin señalizar, tiene preferencia…",o:["El vehículo que sube","El vehículo que baja","El de mayor tamaño"],k:0,e:"En pendientes pronunciadas la preferencia es del vehículo que circula en sentido ascendente."},
+{q:"La marcha atrás como maniobra complementaria puede recorrer como máximo…",o:["25 metros","15 metros","10 metros"],k:1,e:"La marcha atrás solo se permite como complemento de otra maniobra y con un recorrido máximo de 15 metros, sin invadir cruces."},
+{q:"Si te pasas tu salida en una autopista, debes…",o:["Dar marcha atrás por el arcén con precaución","Continuar hasta la siguiente salida","Hacer un cambio de sentido si no viene nadie"],k:1,e:"En autopista están prohibidos la marcha atrás y el cambio de sentido: hay que seguir hasta la salida siguiente."},
+{q:"Una parada es una inmovilización voluntaria de duración…",o:["Inferior a 2 minutos, sin abandonar el vehículo","Inferior a 5 minutos","Inferior a 2 minutos, aunque el conductor se aleje"],k:0,e:"Parada: menos de 2 minutos y sin que el conductor abandone el vehículo."},
+{q:"¿Dónde está prohibido incluso parar?",o:["En un paso de peatones","Delante de un vado","En zona de carga y descarga"],k:0,e:"En pasos de peatones está prohibido parar y estacionar. Ante vados y zonas de carga solo está prohibido estacionar."},
+{q:"Estacionar en una plaza reservada para personas con movilidad reducida sin tarjeta es una infracción…",o:["Leve","Grave","Muy grave"],k:1,e:"Es infracción grave sancionada con 200 €, y el vehículo puede ser retirado por la grúa."},
+{q:"La luz antiniebla trasera debe usarse…",o:["Siempre que llueva","Solo con niebla espesa, lluvia muy intensa o nevada intensa","Siempre de noche en carretera"],k:1,e:"La antiniebla trasera deslumbra mucho: solo se usa con niebla espesa, lluvia muy intensa o nevada intensa."},
+{q:"¿Con qué luz debes circular por un carril reversible?",o:["Luz de posición","Luz de cruce, también de día","Luz de carretera"],k:1,e:"En los carriles reversibles es obligatorio llevar encendida la luz de cruce en todo momento."},
+{q:"Si otro vehículo te deslumbra de noche, debes…",o:["Cerrar un momento los ojos","Reducir la velocidad y mirar hacia el borde derecho","Devolver las ráfagas para avisar"],k:1,e:"Ante un deslumbramiento: reducir la velocidad (o detenerse sin frenar bruscamente) y dirigir la vista al lado derecho de la calzada."},
+{q:"La luz de carretera (larga) puede usarse…",o:["En cualquier vía de noche","Solo fuera de poblado, en vías sin iluminación suficiente, evitando deslumbrar","En túneles"],k:1,e:"La luz de carretera se usa fuera de poblado en vías insuficientemente iluminadas, cambiando a cruce para no deslumbrar."},
+{q:"El orden de prioridad entre señales es…",o:["Semáforos, agentes, señales verticales, marcas","Agentes, señalización circunstancial, semáforos, verticales, marcas viales","Verticales, semáforos, marcas viales, agentes"],k:1,e:"Agentes → señalización circunstancial/temporal → semáforos → señales verticales → marcas viales."},
+{q:"Un semáforo en amarillo fijo significa que…",o:["Debes acelerar para pasar antes del rojo","Debes detenerte como ante un rojo, salvo que no puedas hacerlo con seguridad","Puedes pasar con precaución siempre"],k:1,e:"El amarillo fijo obliga a detenerse igual que el rojo, salvo que la detención no pueda hacerse en condiciones de seguridad."},
+{q:"Un agente con el brazo levantado verticalmente ordena…",o:["Detenerse a quienes se acerquen de frente","Acelerar el paso","Girar a la derecha"],k:0,e:"El brazo en alto obliga a detenerse a los usuarios que se acerquen de frente al agente."},
+{q:"Una señal de obras con fondo amarillo que contradice a una señal permanente…",o:["No es válida","Prevalece sobre la permanente","Solo informa"],k:1,e:"La señalización circunstancial y temporal (fondo amarillo) prevalece sobre las señales permanentes."},
+{q:"¿Qué indica la señal R-2 (octógono STOP)?",o:["Ceda el paso solo si vienen vehículos","Detención obligatoria ante la línea y ceder el paso","Parada recomendada"],k:1,e:"El STOP obliga a detener totalmente el vehículo ante la línea de detención y ceder el paso."},
+{q:"La señal R-308 (círculo azul con una sola barra roja) prohíbe…",o:["Parar y estacionar","Estacionar (la parada está permitida)","Solo estacionar de noche"],k:1,e:"Una barra: prohibido estacionar. Dos barras en aspa (R-307): prohibido parar y estacionar."},
+{q:"La señal R-304 (media vuelta prohibida) impide…",o:["Girar a la izquierda","El cambio de sentido","Ambas cosas"],k:1,e:"La R-304 prohíbe el cambio de sentido, pero no el giro a la izquierda. La R-303 (giro a la izquierda prohibido) prohíbe ambos."},
+{q:"Una línea longitudinal continua en la calzada…",o:["Puede pisarse para adelantar ciclistas si es seguro","No permite ser rebasada como regla general","Solo es orientativa"],k:1,e:"La línea continua no debe pisarse ni rebasarse; la excepción principal es dejar el 1,5 m al adelantar ciclistas cuando sea seguro."},
+{q:"La marca amarilla en zigzag junto al bordillo indica…",o:["Prohibido estacionar","Prohibido parar","Zona reservada a bicicletas"],k:0,e:"El zigzag amarillo prohíbe estacionar (suele señalar zonas de parada momentánea, como paradas de bus)."},
+{q:"¿Por dónde se adelanta como regla general?",o:["Por la derecha","Por la izquierda","Por donde haya hueco"],k:1,e:"El adelantamiento se realiza por la izquierda; por la derecha solo en casos excepcionales."},
+{q:"¿Cuándo puedes adelantar por la derecha?",o:["Nunca","Cuando el vehículo de delante ha señalizado que gira a la izquierda","Cuando llevas prisa y el carril está libre"],k:1,e:"Se permite adelantar por la derecha al vehículo cuyo conductor ha señalizado claramente el giro a la izquierda, si hay espacio."},
+{q:"Está prohibido adelantar…",o:["En túneles con un solo carril por sentido","En autovías","De noche"],k:0,e:"En túneles y pasos inferiores con un carril por sentido está prohibido adelantar."},
+{q:"Si vas a ser adelantado, debes…",o:["Acelerar ligeramente para acortar la maniobra","Ceñirte a la derecha y no aumentar la velocidad","Frenar bruscamente"],k:1,e:"El adelantado debe ceñirse al borde derecho y no aumentar la velocidad."},
+{q:"La distancia de seguridad con el vehículo precedente debe permitirte…",o:["Detenerte sin colisionar si frena bruscamente","Verlo con claridad","Adelantarlo en 5 segundos"],k:0,e:"Debe garantizar la detención sin colisión en caso de frenazo brusco; la regla práctica son 2 segundos (el doble en mojado)."},
+{q:"Al duplicar la velocidad, la distancia de frenado…",o:["Se duplica","Se multiplica aproximadamente por cuatro","No varía si los frenos son buenos"],k:1,e:"La distancia de frenado crece con el cuadrado de la velocidad: el doble de velocidad ≈ cuádruple distancia de frenado."},
+{q:"¿Qué es el aquaplaning?",o:["El desgaste del neumático por el agua","La pérdida de contacto del neumático con el asfalto por una capa de agua","Un tipo de frenada de emergencia"],k:1,e:"Con agua acumulada, el neumático 'flota'. Hay que sujetar el volante y levantar el pie del acelerador sin frenar bruscamente."},
+{q:"La profundidad mínima legal del dibujo de los neumáticos de un turismo es…",o:["1,6 mm","2,5 mm","1 mm"],k:0,e:"El dibujo debe tener al menos 1,6 mm en las ranuras principales."},
+{q:"La presión de los neumáticos debe comprobarse…",o:["En caliente, tras un viaje largo","En frío, al menos una vez al mes","Solo en la ITV"],k:1,e:"La presión se mide en frío; en caliente da valores más altos y engañosos."},
+{q:"¿Qué permite el sistema ABS al frenar a fondo?",o:["Frenar en menos distancia siempre","Mantener el control de la dirección al evitar el bloqueo de las ruedas","Frenar sin pisar el pedal"],k:1,e:"El ABS impide que las ruedas se bloqueen, lo que permite seguir dirigiendo el vehículo durante la frenada."},
+{q:"Un turismo nuevo debe pasar su primera ITV a los…",o:["2 años","4 años","6 años"],k:1,e:"Los turismos están exentos los 4 primeros años; luego cada 2 años hasta los 10, y anual a partir de 10 años."},
+{q:"Circular con la ITV caducada supone…",o:["Multa de 200 €","Solo un aviso","Retirada inmediata del permiso"],k:0,e:"Circular con la ITV caducada se sanciona con 200 €; con ITV desfavorable solo se puede ir al taller y a la reinspección."},
+{q:"¿Qué documentación del vehículo debes llevar (física o en la app miDGT)?",o:["Solo el permiso de conducción","Permiso de circulación, ficha técnica y justificante del seguro","La factura de compra"],k:1,e:"Del vehículo: permiso de circulación, tarjeta ITV (ficha técnica) y seguro obligatorio; del conductor, su permiso."},
+{q:"Desde el 1 de enero de 2026, para señalizar un vehículo inmovilizado en la calzada debes usar…",o:["Dos triángulos homologados","La baliza V-16 conectada","Las luces de posición únicamente"],k:1,e:"La V-16 conectada es el único dispositivo válido desde 2026 para vehículos matriculados en España; sustituye a los triángulos."},
+{q:"La baliza V-16 conectada, al activarse…",o:["Llama automáticamente al 112","Envía la ubicación del vehículo a la plataforma DGT 3.0","Avisa a tu compañía de seguros"],k:1,e:"Emite luz intermitente 360º y comunica la posición del vehículo a DGT 3.0 de forma anónima. Llamar al 112 sigue siendo cosa del usuario."},
+{q:"¿Dónde debe colocarse la baliza V-16 en caso de avería?",o:["A 50 metros por detrás del vehículo","En la parte más alta posible del vehículo, preferiblemente el techo","En el salpicadero"],k:1,e:"Se coloca en lo más alto del vehículo (techo) sin necesidad de bajarse a la calzada, que era el gran riesgo de los triángulos."},
+{q:"¿Por qué se sustituyen los triángulos por la baliza V-16?",o:["Porque los triángulos eran caros","Para evitar atropellos al caminar por la calzada colocándolos","Porque la luz amarilla se ve menos"],k:1,e:"Colocar triángulos obligaba a caminar al menos 100 m por la calzada; cada año morían unas 25 personas atropelladas fuera de su vehículo."},
+{q:"En una retención en autovía, el pasillo de emergencia se forma…",o:["Dejando libre el arcén derecho","Apartándose el carril izquierdo a la izquierda y el resto a la derecha","Deteniéndose todos donde estén"],k:1,e:"El carril izquierdo se arrima a la izquierda y los demás a la derecha, dejando un pasillo central para los servicios de emergencia."},
+{q:"Un patinete eléctrico (VMP) puede circular…",o:["Por la acera si va despacio","Por vías urbanas, nunca por aceras ni vías interurbanas","Por autovías por el arcén"],k:1,e:"Los VMP tienen prohibidas las aceras, travesías, vías interurbanas, autopistas, autovías y túneles urbanos."},
+{q:"La velocidad máxima por diseño de un VMP es de…",o:["25 km/h","30 km/h","45 km/h"],k:0,e:"Los VMP están limitados por diseño a 25 km/h (y mínimo 6 km/h)."},
+{q:"¿Puede sancionarse a un conductor de VMP por alcoholemia?",o:["No, no conduce un vehículo de motor","Sí, con las mismas tasas que el resto de conductores","Solo si causa un accidente"],k:1,e:"Los usuarios de VMP están sometidos a las mismas tasas de alcohol y drogas que los demás conductores."},
+{q:"Ante un accidente, el orden correcto de actuación es…",o:["Socorrer, avisar, proteger","Proteger, avisar, socorrer","Avisar, socorrer, proteger"],k:1,e:"Conducta PAS: primero Proteger el lugar, después Avisar al 112 y por último Socorrer a las víctimas."},
+{q:"A un motorista herido en un accidente…",o:["Hay que quitarle el casco cuanto antes","No se le quita el casco, salvo parada respiratoria y sabiendo hacerlo","Se le incorpora para que respire mejor"],k:1,e:"Quitar el casco puede agravar lesiones medulares; solo se retira si no respira y entre dos personas que sepan hacerlo."},
+{q:"Un herido inconsciente que respira y sin sospecha de lesión medular debe colocarse…",o:["Boca arriba con las piernas en alto","En posición lateral de seguridad","Sentado"],k:1,e:"La posición lateral de seguridad evita que se atragante; con sospecha de lesión medular, no se le mueve."},
+{q:"El chaleco reflectante es obligatorio…",o:["Solo de noche","Para el conductor que salga a la calzada o arcén en vía interurbana","Solo en autopista"],k:1,e:"Debe ponerse antes de salir del vehículo cuando este quede inmovilizado en calzada o arcén de vías interurbanas."},
+{q:"¿A qué número se llama para avisar de un accidente con heridos?",o:["091","112","016"],k:1,e:"El 112 es el teléfono único de emergencias en toda Europa."},
+{q:"Con niebla espesa, ¿qué luz NO debes usar?",o:["La antiniebla delantera","La luz de carretera","La luz de cruce"],k:1,e:"La luz de carretera se refleja en la niebla y deslumbra al propio conductor; se usa cruce y antinieblas."},
+{q:"Las primeras gotas de lluvia tras un largo periodo seco…",o:["Apenas afectan a la adherencia","Hacen la calzada especialmente deslizante","Limpian el asfalto y mejoran el agarre"],k:1,e:"El polvo y la grasa acumulados forman con las primeras gotas una película muy resbaladiza."},
+{q:"¿Dónde es más probable encontrar placas de hielo?",o:["En rectas soleadas","En umbrías, puentes y viaductos","En túneles"],k:1,e:"Las zonas de sombra y los puentes (fríos por ambas caras) concentran el hielo, incluso con sol."},
+{q:"Con viento lateral fuerte, al adelantar a un camión debes contar con…",o:["Una succión que te acerca a él","El efecto pantalla: al rebasarlo, una racha puede desplazarte","Nada especial"],k:1,e:"El camión hace de pantalla; al terminar el adelantamiento la racha reaparece y puede desviar tu trayectoria."},
+{q:"El arcén de una carretera convencional debe ser utilizado por…",o:["Turismos que circulan despacio","Ciclistas, ciclomotores y vehículos que no alcanzan 40 km/h","Motocicletas"],k:1,e:"El arcén transitable es para peatones, ciclos, ciclomotores y vehículos que no pueden alcanzar 40 km/h."},
+{q:"Un ciclomotor es…",o:["Un automóvil","Un vehículo de motor de pequeña cilindrada","Un vehículo de hasta 50 cc y 45 km/h que no es automóvil"],k:2,e:"El ciclomotor (≤50 cc, ≤45 km/h por construcción) no tiene la consideración legal de automóvil."},
+{q:"El permiso B permite conducir turismos de MMA no superior a…",o:["3.500 kg","4.250 kg","2.500 kg"],k:0,e:"Permiso B: vehículos hasta 3.500 kg de MMA y hasta 9 plazas incluido el conductor."},
+{q:"Con el permiso B y 3 años de antigüedad puedes conducir en España…",o:["Cualquier motocicleta","Motocicletas de hasta 125 cc (equivalente A1)","Camiones ligeros"],k:1,e:"A los 3 años de antigüedad, el B habilita para motos de hasta 125 cc y 11 kW dentro del territorio nacional."},
+{q:"En una autovía, ¿quién tiene prioridad, el que circula por ella o el que se incorpora?",o:["El que se incorpora, si viene por la derecha","El que ya circula por la autovía","El más veloz"],k:1,e:"Quien circula por la vía principal tiene prioridad; el que se incorpora usa el carril de aceleración para entrar sin obligar a frenar."},
+{q:"El carril de aceleración sirve para…",o:["Adelantar vehículos lentos","Incorporarte alcanzando una velocidad adecuada","Detenerte en caso de avería"],k:1,e:"Permite ganar velocidad para incorporarse al tráfico de la vía principal sin entorpecerlo."},
+{q:"Para salir de una autopista por un carril de deceleración, debes reducir la velocidad…",o:["Antes de entrar en el carril","Dentro del propio carril de deceleración","Es indiferente"],k:1,e:"La reducción se hace en el carril de deceleración, no en la calzada principal, para no frenar al tráfico."},
+{q:"Un peatón que camina por una carretera convencional debe hacerlo, como norma general…",o:["Por su derecha","Por su izquierda, viendo venir a los vehículos de frente","Por el centro del arcén"],k:1,e:"Fuera de poblado los peatones circulan por su izquierda, salvo excepciones, y de noche con elemento reflectante."},
+{q:"Un grupo de ciclistas se aproxima a una glorieta y el primero ya ha entrado. ¿Quién tiene prioridad?",o:["Solo el primero","Todo el grupo","Los coches que llegan a la glorieta"],k:1,e:"Cuando el primer ciclista del grupo ha iniciado el cruce o entrado en la glorieta, todo el grupo tiene prioridad."},
+{q:"¿Qué significa un semáforo con flecha verde sobre fondo negro?",o:["Puedes avanzar solo en la dirección de la flecha","Precaución","Paso libre en todas direcciones"],k:0,e:"La flecha verde autoriza a avanzar únicamente en la dirección que señala."},
+{q:"La señal de STOP obliga a detenerse…",o:["Solo si se aproximan vehículos","Siempre, ante la línea de detención","Solo de noche"],k:1,e:"El STOP exige detención total en todos los casos, haya o no tráfico."},
+{q:"En un estacionamiento cuesta abajo con bordillo, las ruedas delanteras deben quedar…",o:["Rectas","Orientadas hacia el bordillo","Orientadas hacia la calzada"],k:1,e:"Cuesta abajo, hacia el bordillo (si el coche se mueve, el bordillo lo detiene); cuesta arriba, hacia la calzada apoyando en el bordillo."},
+{q:"En un estacionamiento en pendiente, además del freno de mano conviene dejar…",o:["El coche en punto muerto","Una marcha engranada (1ª subiendo, atrás bajando)","Las luces de emergencia"],k:1,e:"Freno de estacionamiento + marcha engranada; en pendientes fuertes, también calzos."},
+{q:"¿Cuál de estos elementos es de seguridad pasiva?",o:["El sistema ABS","El airbag","El control de estabilidad ESP"],k:1,e:"La seguridad pasiva reduce las consecuencias del accidente: airbag, cinturón, reposacabezas, carrocería deformable."},
+{q:"El reposacabezas bien regulado previene principalmente…",o:["El latigazo cervical","Las lesiones de rodilla","La fatiga"],k:0,e:"Debe quedar a la altura de la parte superior de la cabeza y cerca de la nuca para evitar el latigazo cervical en alcances."},
+{q:"El airbag es eficaz…",o:["Por sí solo","Combinado con el cinturón de seguridad","Solo a baja velocidad"],k:1,e:"El airbag complementa al cinturón; sin cinturón puede incluso causar lesiones graves."},
+{q:"Conducir usando auriculares conectados al móvil…",o:["Está permitido con un solo auricular","Está prohibido","Está permitido en ciudad"],k:1,e:"Está prohibido conducir con cascos o auriculares conectados a aparatos receptores o reproductores de sonido (3 puntos)."},
+{q:"¿Cuál es el mejor remedio contra la fatiga y el sueño al volante?",o:["Subir la música y abrir la ventanilla","Parar y descansar","Beber bebidas energéticas"],k:1,e:"Solo el descanso elimina la fatiga; el resto de trucos apenas retrasa sus efectos unos minutos."},
+{q:"En viajes largos se recomienda descansar…",o:["Cada 2 horas o 200 km","Cada 5 horas","Solo si notas sueño"],k:0,e:"Parar cada 2 horas o 200 km, estirar las piernas y ventilar el habitáculo mantiene la atención."},
+{q:"¿Qué efecto produce el alcohol en el campo visual?",o:["Lo amplía","Produce visión en túnel (lo estrecha)","No lo afecta"],k:1,e:"El alcohol estrecha el campo visual (efecto túnel), altera la percepción de distancias y aumenta el tiempo de reacción."},
+{q:"Las Zonas de Bajas Emisiones (ZBE) son obligatorias en municipios de más de…",o:["20.000 habitantes","50.000 habitantes","100.000 habitantes"],k:1,e:"Los municipios de más de 50.000 habitantes deben tener ZBE, con acceso según distintivo ambiental y control por cámaras."},
+{q:"Acceder a una ZBE sin autorización se sanciona con…",o:["100 €","200 €","500 € y 2 puntos"],k:1,e:"La multa es de 200 € (con reducción por pronto pago), detectada normalmente por cámaras automáticas."},
+{q:"Para una conducción eficiente conviene…",o:["Circular en marchas cortas y altas revoluciones","Usar marchas largas, velocidad uniforme y anticiparse","Acelerar y frenar con frecuencia"],k:1,e:"Marchas largas, bajas revoluciones, velocidad uniforme y anticipación reducen consumo y emisiones."},
+{q:"El examen teórico del permiso B consta de…",o:["30 preguntas y permite 3 errores como máximo","40 preguntas y permite 4 errores","25 preguntas sin errores permitidos"],k:0,e:"30 preguntas tipo test, 30 minutos, máximo 3 errores para el APTO. Las preguntas en blanco cuentan como error."},
+{q:"Una vez aprobado el teórico, su validez para presentarte al práctico es de…",o:["1 año","2 años","5 años"],k:1,e:"El teórico aprobado tiene una validez de 2 años (dentro del límite de convocatorias de cada tasa)."},
+{q:"La placa L de conductor novel debe llevarse…",o:["1 año, visible en la parte trasera","2 años, en el parabrisas","6 meses, en cualquier lugar"],k:0,e:"La placa L (fondo verde) se lleva en la parte trasera del vehículo durante 1 año desde la obtención del permiso."},
+{q:"Ante una ambulancia en servicio urgente con señales luminosas y acústicas, debes…",o:["Mantener tu trayectoria","Facilitarle el paso, apartándote si es preciso","Acelerar para no estorbar"],k:1,e:"Los vehículos prioritarios en servicio urgente tienen preferencia: hay que facilitarles el paso, incluso apartándose al arcén."},
+{q:"Los vehículos que circulan por raíles (tranvías)…",o:["Ceden el paso siempre","Tienen prioridad de paso, salvo señalización en contra","Solo tienen prioridad en glorietas"],k:1,e:"Los tranvías tienen prioridad sobre el resto de vehículos, salvo que la señalización disponga otra cosa."},
+{q:"En caso de reventón de un neumático delantero, debes…",o:["Frenar a fondo inmediatamente","Sujetar el volante con firmeza y decelerar suavemente","Girar hacia el arcén rápidamente"],k:1,e:"Frenar bruscamente con un reventón provoca la pérdida de control: se sujeta el volante, se levanta el pie y se frena muy suavemente."},
+{q:"Llevar la presión de los neumáticos por debajo de la recomendada provoca…",o:["Menor consumo","Mayor consumo, desgaste irregular y riesgo de reventón","Mejor agarre en seco"],k:1,e:"La baja presión deforma el neumático: más consumo, más calor y riesgo de reventón."},
+{q:"¿Quién debe usar el cinturón de seguridad en un turismo?",o:["Solo los ocupantes de los asientos delanteros","Todos los ocupantes, en todas las plazas y vías","Solo en carretera, no en ciudad"],k:1,e:"El cinturón es obligatorio para todos los ocupantes en todos los asientos y también en vías urbanas."},
+{q:"Los semáforos para peatones en rojo obligan…",o:["A los peatones","A todos los usuarios","A los ciclistas"],k:0,e:"Los semáforos de peatones solo obligan a los peatones; los de ciclos, a los ciclistas."},
+{q:"La señal cuadrada azul con una P blanca (S-17) indica…",o:["Prohibido estacionar","Zona de estacionamiento autorizado","Parada de taxis"],k:1,e:"La S-17 es una señal de indicación: estacionamiento permitido."},
+{q:"En una calle residencial (señal S-28), la velocidad máxima es…",o:["30 km/h","20 km/h","10 km/h"],k:1,e:"En calles residenciales el límite es 20 km/h, los peatones tienen prioridad y pueden usar toda la zona."},
+{q:"Al girar a la izquierda en una vía de doble sentido debes colocarte…",o:["Pegado al borde derecho","Junto al eje de la calzada, sin invadir el sentido contrario","En el carril que quieras"],k:1,e:"Para girar a la izquierda en doble sentido: junto a la marca central; en sentido único, junto al borde izquierdo."},
+{q:"El intermitente…",o:["Da prioridad para hacer la maniobra","Solo advierte de la maniobra, no da prioridad","Es opcional en ciudad"],k:1,e:"Señalizar es obligatorio, pero no otorga prioridad: la maniobra solo se hace cuando es segura."},
+{q:"Arrojar a la vía objetos que puedan producir incendios (como colillas) supone…",o:["2 puntos","4 puntos y multa","Solo multa"],k:1,e:"Arrojar objetos que puedan producir incendios o accidentes resta 4 puntos, además de la multa correspondiente."},
+{q:"¿Es obligatorio el casco en bicicleta?",o:["Nunca","Para menores de 16 años siempre, y para todos en vías interurbanas","Solo de noche"],k:1,e:"Casco de bici: obligatorio siempre para menores de 16 y para todos los ciclistas en vías interurbanas."},
+{q:"Circular por una autopista está prohibido a…",o:["Motocicletas","Peatones, ciclos, ciclomotores y VMP","Autobuses"],k:1,e:"Las autopistas y autovías están vedadas a peatones, animales, ciclos, ciclomotores, VMP y vehículos que no alcancen 60 km/h."},
+{q:"Si la señal temporal de obras limita a 60 km/h y la permanente a 80 km/h, debes circular…",o:["A 80 km/h","A 60 km/h como máximo","Al promedio: 70 km/h"],k:1,e:"Prevalece la señalización temporal de obras (fondo amarillo) sobre la permanente."}
+];
+/* ============================================================
+   PLAN DE ESTUDIO · 4 semanas
+============================================================ */
+const PLAN=[
+{s:"Semana 1 · Las bases",m:"Objetivo: entender cómo funciona la circulación",d:[
+["Día 1","Tema 1 (conceptos básicos y definiciones) + Tema 16 (cómo es el examen). Familiarízate con la app."],
+["Día 2","Tema 3 (velocidad): memoriza la tabla de límites. Haz una chuleta a mano con las cifras."],
+["Día 3","Tema 4 (distancia de seguridad y posición en la vía)."],
+["Día 4","Señales de PELIGRO: repásalas todas dos veces en la sección Señales."],
+["Día 5","Tema 6 (prioridad de paso): la regla de la derecha, glorietas y pendientes."],
+["Día 6","Primer test tipo examen sin presión: es normal fallar. Apunta en una libreta cada fallo y su explicación."]]},
+{s:"Semana 2 · Maniobras y señales",m:"Objetivo: dominar las maniobras y la mitad de las señales",d:[
+["Día 7","Tema 5 (adelantamiento): fases, prohibiciones y el 1,5 m con ciclistas."],
+["Día 8","Tema 7 (giros, cambio de sentido y marcha atrás) + repaso de la tabla de velocidades."],
+["Día 9","Tema 8 (parada y estacionamiento): diferencia parada/estacionamiento y las listas de prohibiciones."],
+["Día 10","Señales de PRIORIDAD y PROHIBICIÓN completas + marcas viales."],
+["Día 11","Tema 10 (jerarquía de la señalización) + semáforos y señales de agentes."],
+["Día 12","Test tipo examen nº 2. Revisa los fallos y vuelve a leer los temas donde falles."]]},
+{s:"Semana 3 · El conductor y las novedades",m:"Objetivo: alcohol, seguridad y todo lo nuevo de 2026",d:[
+["Día 13","Tema 2 (atención, fatiga, alcohol y drogas): memoriza las tasas 0,25 / 0,15 / 0,60."],
+["Día 14","Tema 12 (cinturón, SRI, casco, airbag): la cifra de 135 cm y las excepciones."],
+["Día 15","Sección NOVEDADES 2026 entera: baliza V-16, pasillo de emergencia, VMP, ZBE."],
+["Día 16","Tema 13 (emergencias y PAS) + Tema 9 (alumbrado)."],
+["Día 17","Señales de OBLIGACIÓN, FIN DE PROHIBICIÓN e INDICACIÓN + repaso rápido de las de peligro."],
+["Día 18","Tests nº 3 y nº 4 seguidos, con cronómetro. Objetivo: 4 fallos o menos en cada uno."]]},
+{s:"Semana 4 · Simulacros y remate",m:"Objetivo: encadenar aptos con 0-2 fallos",d:[
+["Día 19","Tema 11 (documentación y puntos) + Tema 14 (mecánica y medio ambiente)."],
+["Día 20","Tema 15 (otros usuarios) + Tema 'condiciones adversas'. Test nº 5."],
+["Día 21","Repaso SOLO de tu libreta de fallos + todas las cifras clave (recuadros amarillos de cada tema)."],
+["Día 22","Dos tests seguidos en condiciones de examen: sin pausas, sin mirar nada."],
+["Día 23","Repaso final de señales (todas las categorías del tirón) y de las Novedades 2026."],
+["Día 24","Último test por la mañana. Si sacas APTO con ≤2 fallos, estás lista. Descansa: mañana no se estudia."]]}
+];
+
+/* ============================================================
+   ESTADO PERSISTENTE (window.storage con respaldo en memoria)
+============================================================ */
+let ESTADO={plan:{},hist:[]};
+async function cargarEstado(){
+  try{
+    if(window.storage){
+      const r=await window.storage.get('lucia-teorico');
+      if(r&&r.value)ESTADO=JSON.parse(r.value);
+    }
+  }catch(e){/* primera vez: no existe la clave */}
+  pintarStats();pintarPlan();
+}
+async function guardarEstado(){
+  try{ if(window.storage) await window.storage.set('lucia-teorico',JSON.stringify(ESTADO)); }catch(e){console.error('No se pudo guardar',e)}
+}
+
+/* ============================================================
+   NAVEGACIÓN
+============================================================ */
+function irA(v){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+  document.querySelectorAll('.vista').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>irA(t.dataset.v)));
+
+/* ============================================================
+   RENDER · TEORÍA
+============================================================ */
+const lt=document.getElementById('lista-temas');
+lt.innerHTML=TEMAS.map((t,i)=>`
+<div class="card tema" id="tema-${i}">
+  <button class="tema-cab" onclick="togTema(${i})" aria-expanded="false">
+    <span class="tema-num">T${i+1}</span><h3>${t.t}</h3><span class="flecha">▶</span>
+  </button>
+  <div class="tema-cuerpo">${t.h}</div>
+</div>`).join('');
+function togTema(i){
+  const el=document.getElementById('tema-'+i);
+  el.classList.toggle('abierto');
+  el.querySelector('.tema-cab').setAttribute('aria-expanded',el.classList.contains('abierto'));
+}
+
+/* ============================================================
+   RENDER · SEÑALES
+============================================================ */
+const CATS=['Todas','Peligro','Prioridad','Prohibición','Obligación','Fin de prohibición','Indicación'];
+let catAct='Todas';
+const fs=document.getElementById('filtros-senales');
+fs.innerHTML=CATS.map(c=>`<button class="filtro${c==='Todas'?' on':''}" data-c="${c}">${c}</button>`).join('');
+fs.querySelectorAll('.filtro').forEach(b=>b.addEventListener('click',()=>{
+  catAct=b.dataset.c;
+  fs.querySelectorAll('.filtro').forEach(x=>x.classList.toggle('on',x===b));
+  pintarSenales();
+}));
+function pintarSenales(){
+  const g=document.getElementById('grid-senales');
+  g.innerHTML=SENALES.filter(s=>catAct==='Todas'||s.cat===catAct)
+    .map(s=>`<div class="card senal">${s.s}<div class="cod">${s.c} · ${s.cat.toUpperCase()}</div><h4>${s.n}</h4><p>${s.d}</p></div>`).join('');
+}
+pintarSenales();
+
+/* ============================================================
+   RENDER · NOVEDADES
+============================================================ */
+document.getElementById('lista-novedades').innerHTML=
+  NOVEDADES.map(n=>`<div class="card nov"><span class="etiq">${n.e}</span><h3>${n.t}</h3>${n.h}</div>`).join('');
+
+/* ============================================================
+   RENDER · PLAN
+============================================================ */
+function pintarPlan(){
+  const cont=document.getElementById('lista-plan');
+  let idx=0;
+  cont.innerHTML=PLAN.map((sem,si)=>{
+    const dias=sem.d.map(d=>{
+      const id='d'+(idx++);
+      const hecho=!!ESTADO.plan[id];
+      return `<label class="dia${hecho?' hecho':''}"><input type="checkbox" data-id="${id}" ${hecho?'checked':''}><div class="txt"><b>${d[0]}</b><span>${d[1]}</span></div></label>`;
+    }).join('');
+    return `<div class="semana"><div class="semana-cab"><h3>${sem.s}</h3><span class="meta">${sem.m}</span></div><div class="semana-cuerpo">${dias}</div></div>`;
+  }).join('');
+  cont.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',async()=>{
+    ESTADO.plan[c.dataset.id]=c.checked;
+    if(!c.checked)delete ESTADO.plan[c.dataset.id];
+    c.closest('.dia').classList.toggle('hecho',c.checked);
+    await guardarEstado();pintarStats();
+  }));
+}
+
+/* ============================================================
+   ESTADÍSTICAS DEL INICIO
+============================================================ */
+function pintarStats(){
+  const h=ESTADO.hist||[];
+  document.getElementById('st-tests').textContent=h.length;
+  document.getElementById('st-aptos').textContent=h.filter(x=>x.fallos<=3).length;
+  document.getElementById('st-media').textContent=h.length?(h.reduce((a,x)=>a+x.fallos,0)/h.length).toFixed(1):'—';
+  const totalDias=PLAN.reduce((a,s)=>a+s.d.length,0);
+  const hechos=Object.values(ESTADO.plan||{}).filter(Boolean).length;
+  const pc=Math.round(hechos/totalDias*100);
+  document.getElementById('st-plan').textContent=pc+'%';
+  document.getElementById('st-plan-bar').style.width=pc+'%';
+}
+
+/* ============================================================
+   TESTS TIPO EXAMEN
+============================================================ */
+const N_PREG=30, T_SEG=30*60, MAX_FALLOS=3;
+let test=null, cronoInt=null;
+const zt=document.getElementById('zona-test');
+
+function pintarInicioTest(){
+  clearInterval(cronoInt);
+  const h=ESTADO.hist||[];
+  const ult=h.slice(-5).reverse().map(x=>{
+    const apto=x.fallos<=MAX_FALLOS;
+    return `<tr><td>${x.fecha}</td><td>${x.aciertos}/${N_PREG}</td><td>${x.fallos}</td><td style="font-weight:700;color:${apto?'var(--verde)':'var(--rojo)'}">${apto?'APTO':'NO APTO'}</td></tr>`;
+  }).join('');
+  zt.innerHTML=`
+  <div class="card test-inicio">
+    <div style="font-size:44px;margin-bottom:6px">🚗</div>
+    <h3>Simulacro oficial</h3>
+    <p style="color:var(--gris);max-width:460px;margin:8px auto 20px">30 preguntas elegidas al azar entre más de 100 del banco · 30 minutos · Máximo 3 fallos para el APTO. Las preguntas en blanco cuentan como fallo, igual que en la DGT.</p>
+    <button class="btnp" onclick="empezarTest()">Empezar test</button>
+  </div>
+  ${h.length?`<div class="card" style="padding:20px;margin-top:16px"><h3 style="font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:15px;margin-bottom:10px">Tus últimos tests</h3><table class="tabla"><tr><th>Fecha</th><th>Aciertos</th><th>Fallos</th><th>Resultado</th></tr>${ult}</table></div>`:''}`;
+}
+
+function barajar(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+function empezarTest(){
+  const pregs=barajar(BANCO).slice(0,N_PREG).map(p=>{
+    const orden=barajar([0,1,2]);
+    return {q:p.q,o:orden.map(i=>p.o[i]),k:orden.indexOf(p.k),e:p.e};
+  });
+  test={pregs,resp:Array(N_PREG).fill(null),i:0,fin:Date.now()+T_SEG*1000};
+  cronoInt=setInterval(tic,500);
+  pintarPregunta();
+}
+function tic(){
+  if(!test)return;
+  const s=Math.max(0,Math.round((test.fin-Date.now())/1000));
+  const el=document.getElementById('crono');
+  if(el){el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');el.classList.toggle('rojo',s<=120)}
+  if(s<=0)corregir();
+}
+function pintarPregunta(){
+  const p=test.pregs[test.i];
+  const letras=['A','B','C'];
+  zt.innerHTML=`
+  <div class="test-top">
+    <div class="crono" id="crono">--:--</div>
+    <div class="prog-test"><i style="width:${(test.resp.filter(r=>r!==null).length/N_PREG)*100}%"></i></div>
+    <button class="btns" onclick="if(confirm('¿Terminar y corregir el test?'))corregir()">Terminar</button>
+  </div>
+  <div class="card pregunta-card">
+    <div class="num-p">Pregunta ${test.i+1} de ${N_PREG}</div>
+    <h3>${p.q}</h3>
+    ${p.o.map((o,j)=>`<button class="opcion${test.resp[test.i]===j?' sel':''}" onclick="responder(${j})"><span class="letra">${letras[j]}</span><span>${o}</span></button>`).join('')}
+    <div class="test-nav">
+      <button class="btns" onclick="mover(-1)" ${test.i===0?'disabled style="opacity:.4"':''}>← Anterior</button>
+      <button class="btnp" onclick="mover(1)">${test.i===N_PREG-1?'Ir al final':'Siguiente →'}</button>
+    </div>
+    <div class="mapa-preg">${test.pregs.map((_,j)=>`<button class="mp${test.resp[j]!==null?' resp':''}${j===test.i?' act':''}" onclick="test.i=${j};pintarPregunta()">${j+1}</button>`).join('')}</div>
+  </div>`;
+  tic();
+}
+function responder(j){test.resp[test.i]=j;if(test.i<N_PREG-1){test.i++;}pintarPregunta()}
+function mover(d){test.i=Math.min(N_PREG-1,Math.max(0,test.i+d));pintarPregunta()}
+
+async function corregir(){
+  clearInterval(cronoInt);
+  if(!test)return;
+  const t=test;test=null;
+  let aciertos=0;
+  const rev=t.pregs.map((p,i)=>{
+    const ok=t.resp[i]===p.k;
+    if(ok)aciertos++;
+    return {p,r:t.resp[i],ok};
+  });
+  const fallos=N_PREG-aciertos;
+  const apto=fallos<=MAX_FALLOS;
+  ESTADO.hist=ESTADO.hist||[];
+  ESTADO.hist.push({fecha:new Date().toLocaleDateString('es-ES'),aciertos,fallos});
+  await guardarEstado();pintarStats();
+  const letras=['A','B','C'];
+  zt.innerHTML=`
+  <div class="card resultado">
+    <div class="sello ${apto?'apto':'noapto'}">${apto?'APTO':'NO APTO'}</div>
+    <p style="font-size:17px"><b>${aciertos}</b> aciertos · <b>${fallos}</b> ${fallos===1?'fallo':'fallos'} (máximo permitido: ${MAX_FALLOS})</p>
+    <p style="color:var(--gris);margin-top:6px">${apto?(fallos===0?'¡Perfecto, Lucía! Ni un fallo. Así se aprueba a la primera. 🏆':'¡Muy bien, Lucía! Esto en la DGT sería un APTO. Sigue así. 💪'):'No pasa nada: revisa abajo cada fallo con su explicación y vuelve a leer esos temas. Cada test te acerca al APTO. 🚀'}</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+      <button class="btnp" onclick="empezarTest()">Hacer otro test</button>
+      <button class="btns" onclick="pintarInicioTest()">Volver</button>
+    </div>
+  </div>
+  <div class="revision">
+    <h3 style="font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:17px;margin-bottom:12px">Revisión pregunta a pregunta</h3>
+    ${rev.map((x,i)=>`
+    <div class="card rev-item" style="border-left:4px solid ${x.ok?'var(--verde)':'var(--rojo)'}">
+      <div class="q">${i+1}. ${x.p.q}</div>
+      <div class="r">${x.ok?'✅':'❌'} Tu respuesta: <b>${x.r===null?'(en blanco)':letras[x.r]+' — '+x.p.o[x.r]}</b></div>
+      ${x.ok?'':`<div class="r">✔️ Correcta: <b>${letras[x.p.k]} — ${x.p.o[x.p.k]}</b></div>`}
+      <div class="exp">💡 ${x.p.e}</div>
+    </div>`).join('')}
+  </div>`;
+  window.scrollTo({top:0});
+}
+
+pintarInicioTest();
+cargarEstado();
+</script>
+</body>
+</html>
